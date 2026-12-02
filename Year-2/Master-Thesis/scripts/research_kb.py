@@ -129,8 +129,12 @@ def check(root, manifest):
             continue
         articles[p] = (meta, body)
         names[p.stem].append(p)
-        for field in ('type', 'title', 'status'):
+        for field in ('type', 'title', 'status', 'reading_status'):
             require(bool(meta.get(field)), f'{rel}: missing {field}')
+        require(meta.get('status') in ('ai-draft', 'in-review', 'human-reviewed', 'needs-revision'),
+                f'{rel}: invalid status')
+        require(meta.get('reading_status') in ('unread', 'reading', 'read', 'understood'),
+                f'{rel}: invalid reading_status')
         for key in re.findall(r'(?<!\w)@([A-Za-z][A-Za-z0-9_:-]*)', prose(body)):
             require(key in entries, f'{rel}: unknown citation key {key}')
         for key in meta.get('citation_keys', []):
@@ -176,6 +180,10 @@ def check(root, manifest):
                          'Proposed Architecture or Approach', 'Key Contributions', 'Results and Findings',
                          'Limitations', "Relevance to My Master's Thesis", 'Important Evidence',
                          'Related Concepts', 'Open Research Questions', 'Bibliographic Reference']
+    bulgarian_sections = ['Обзор', 'Изследователски проблем', 'Изследователски цели', 'Методология',
+                          'Предложена архитектура или подход', 'Основни приноси', 'Резултати и изводи',
+                          'Ограничения', 'Значение за магистърската теза', 'Ключови доказателства',
+                          'Свързани понятия', 'Отворени изследователски въпроси', 'Библиографска справка']
     for s in sources:
         p = root / s['literature_note']
         require(p in literature, f"Missing literature note: {s['literature_note']}")
@@ -186,13 +194,17 @@ def check(root, manifest):
             require(bool(meta.get(field)), f'{p.name}: missing {field}')
         for field in ('source_id', 'source_pdf', 'citation_key', 'doi'):
             require(meta.get(field) == s[field], f'{p.name}: manifest mismatch in {field}')
-        for heading in required_sections:
-            require(f'# {heading}\n' in body, f'{p.name}: missing section {heading}')
-        require('PDF p' in body and '| Evidence type |' in body, f'{p.name}: missing page-referenced evidence table')
+        headings = set(re.findall(r'^#{1,6}\s+(.+?)\s*$', body, re.M))
+        for english, bulgarian in zip(required_sections, bulgarian_sections):
+            require(english in headings or bulgarian in headings, f'{p.name}: missing section {english}')
+        require(('PDF p' in body or 'PDF с.' in body)
+                and ('| Evidence type |' in body or '| Вид доказателство |' in body),
+                f'{p.name}: missing page-referenced evidence table')
         entry = entries.get(s['citation_key'])
         if entry:
             fields = {f.key: f.value for f in entry.fields}
-            for field in ('author', 'title', 'journal', 'year', 'doi', 'url', 'file'):
+            venue_field = 'booktitle' if entry.entry_type.lower() == 'inproceedings' else 'journal'
+            for field in ('author', 'title', venue_field, 'year', 'doi', 'url', 'file'):
                 require(bool(fields.get(field)), f'{entry.key}: missing BibTeX {field}')
             require(fields.get('doi') == s['doi'], f'{entry.key}: DOI mismatch')
             require(fields.get('file') == s['source_pdf'], f'{entry.key}: source path mismatch')

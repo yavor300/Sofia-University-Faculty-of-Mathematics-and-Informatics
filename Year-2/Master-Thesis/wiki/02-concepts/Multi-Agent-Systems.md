@@ -2,13 +2,15 @@
 type: concept
 title: Multi-Agent Systems
 status: ai-draft
-updated: 2026-11-12
+updated: 2026-12-02
 source_ids:
   - SRC-001
   - SRC-002
+  - SRC-003
 citation_keys:
   - alaanzy2026autonomous
   - zhu2026orchestration
+  - wang2026vulagent
 definition_status: source-grounded-synthesis
 reading_status: unread
 ---
@@ -55,3 +57,11 @@ Ala’anzy compares collaboration across domains; Zhu distinguishes workflow rou
 [@zhu2026orchestration, PDF pp. 4–5, 20, 45, §§2, 5.7, 10.2; Z03]
 
 Full bibliographic metadata and local PDF links are in the two literature notes. The scope is the supplied PDF versions, not current framework documentation.
+
+# Емпиричен пример: VulAgent
+
+**Допълнение от 2026-12-02:** [[Wang-2026-VulAgent]] добавя първичен експеримент към предходния обзорен контекст. Системата разпределя анализа между специализирани роли и предава резултатите през агрегиране, конструиране на хипотеза и две проверки. Това е конкретна зависимост между агентните резултати, а не само множество независими извиквания. [@wang2026vulagent, PDF с. 3–5, 15–19]
+
+**Аналитично разграничение:** различните роли не установяват различни модели, рамки или граници на доверие. Сравняването на няколко базови модела в отделни изпитвания също не доказва съвместната им работа в хетерогенен екип. Допълнителният разход и компромисите между FPR, F1 и P-C налагат сравнение при еднакъв бюджет, преди ползата да се припише на многоагентността сама по себе си. [@wang2026vulagent, PDF с. 5–9]
+
+[[Hypothesis-Validation]] описва механизма; [[Multi-Agent-Research-Comparison]] и [[Research-Gaps]] очертават границите и предложенията за проверка. Предходните обзорни позовавания са запазени; SRC-001/002 изискват проверка на версиите според [[Evidence-and-Uncertainties]].

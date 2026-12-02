@@ -2,16 +2,19 @@
 type: quality-register
 title: Evidence and Uncertainties
 status: ai-draft
-updated: 2026-11-12
+updated: 2026-12-02
 source_ids:
   - SRC-001
   - SRC-002
+  - SRC-003
 reading_status: unread
 ---
 
 # Evidence Policy
 
-The primary evidence for this knowledge base is the exact pair of local PDFs identified in `references/source-manifest.json`. Source claims, analyst interpretations and research hypotheses are labeled separately. “Verified” means readable in the supplied PDF; it never implies that an experiment was rerun. Citation keys refer only to the two analyzed papers. Studies cited inside them remain secondary evidence.
+Доказателствената база включва три източника с отделни записи в `references/source-manifest.json`. Разграничаваме авторски твърдения, аналитични интерпретации и изследователски хипотези. „Проверено в PDF“ не означава възпроизведен експеримент. Цитираните вътре в статиите други трудове остават косвени доказателства, докато не бъдат независимо анализирани.
+
+**2026-12-02 — отклонение от регистрираните версии:** SRC-001 и SRC-002 имат променени SHA-256 отпечатъци. Техните бележки, номера на страници и записи A/Z по-долу са запазен анализ на предходните версии, а не потвърден анализ на текущите файлове. Самата промяна на отпечатък не доказва промяна на научния текст. До съпоставка на версиите проверката за цялост остава `FAIL`; старите хешове не са подменени. Виж [[Processing-Report-2026-12-02]].
 
 Page references use one-based physical PDF positions. A’s repeated “1 3” footer is not a page number. Z’s printed page positions match the PDF. The extraction includes every page, including references. No OCR was needed; text order, equations and diagram-only labels require visual checks.
 
@@ -49,6 +52,25 @@ Other tables were read in the text extraction. A’s historical/market Figs. 1�
 
 # Verification Boundary
 
-Automated integrity checks validate file relationships, metadata, source hashes, citation keys, bibliography coverage and wiki links. They cannot prove scientific correctness, novelty or accurate interpretation. The evidence tables in both literature notes and this register provide the manual review trail. All articles remain `ai-draft` until reviewed.
+Автоматичните проверки валидират връзки, метаданни, статуси, отпечатъци и библиографско покритие. Те не доказват научна коректност или новост. Таблиците с доказателства в литературните бележки и този регистър дават следата за преглед. Човешките статуси на съществуващите документи са запазени; новите документи започват като `ai-draft` / `unread`.
 
 Related: [[Home]], [[Research-Map]], [[Research-Workflow]], [[Processing-Report-2026-11-12]].
+
+# Отворени въпроси за VulAgent — 2026-12-02
+
+Записите са аналитични наблюдения върху SRC-003, не авторски корекции. Числата са сверени с визуализираните таблици; експерименти не са изпълнявани. Подробният контекст е в [[Wang-2026-VulAgent]].
+
+| ID | Местоположение | Наблюдение и следствие | Необходима проверка |
+| --- | --- | --- | --- |
+| V-U1 | PDF с. 1, 5–6 | Резюмето смесва кратно и процентно подобрение: 26.5/4.82≈5.50×, а относителното увеличение е ≈449.8%. Средната разлика на ACC от избраните редове е 6.7 пункта срещу 6.6 в резюмето. GPT-3.5/GPTLens има VPS=−0.91 при P-C=10.1 и P-R=6.44. | Изчисляване от предсказванията и уточняване на базата за усредняване; без мълчаливо поправяне на източника. |
+| V-U2 | PDF с. 7–8 | Твърдението за най-нисък FPR на DeepSeek и в двата набора противоречи на SVEN в табл. 3: Qwen=28.9, DeepSeek=31.3. | Ползване на конкретните клетки с уговорка; проверка на суровите резултати. |
+| V-U3 | PDF с. 4, 7, 14–15, 18–19 | Разлика между премахване на опровергана предпоставка и отхвърляне на цялата хипотеза; различни статуси и имена на проверяващите агенти. | Проверка на изпълнимия процес и правилата за зависимост между предпоставки и решение. |
+| V-U4 | PDF с. 3, 15–19 | Общото описание на схемата и инструкциите се различават; има конкретни API примери и незадължително ограничаване на сигналите до 1–4. | Установяване на точните инструкции, активираните опции и преобразуванията между JSON схеми. |
+| V-U5 | PDF с. 4, 18–19 | Проверява се кандидатен път, не всички пътища; позоваване на проектни практики може да замени липсващо доказателство. Фиг. 3 не дава размера на целевия буфер. | Проверими препратки към код, явни неизвестни условия и независими контрапримери. |
+| V-U6 | PDF с. 5–8, 15–17 | Липсват отчетени интервали на неопределеност; изходните токени не са пълен разход. PrimeVul има различни стойности в основния и контекстния експеримент. | Точни разделяния, версии на контекста и моделите, общ бюджет и резултати по повторения; да не се смесват постановките. |
+
+Източник: [@wang2026vulagent, PDF с. 1–19, конкретните страници са посочени по редове].
+
+**Визуален преглед на SRC-003:** с. 4 — фиг. 2–3 и уравнения; с. 6–9 — основни таблици, аблации, сравнение на модели/контекст и oracle-CWE; с. 14 — процес и табл. 7; с. 17–19 — публикуваните инструкции. Номерацията е физическа PDF номерация; издателската страница е PDF номер + 18597. Останалите страници са прочетени чрез текстовото извличане.
+
+Следващи действия: [[ReReview-Proposals-2026-12-02]] и [[Processing-Report-2026-12-02]].

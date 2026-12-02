@@ -173,6 +173,61 @@
         "ocr_used": false
       },
       "history": []
+    },
+    {
+      "source_id": "SRC-003",
+      "citation_key": "wang2026vulagent",
+      "doi": "10.18653/v1/2026.findings-acl.928",
+      "source_pdf": "raw/papers/2026.findings-acl-vulagent.928.pdf",
+      "literature_note": "wiki/01-literature/Wang-2026-VulAgent.md",
+      "sha256": "14ced17008096d6a78edaabf0378b45810ddba1dc3adb7647502034dd54e3bd4",
+      "pdf_pages": 19,
+      "analysis_status": "ai-draft",
+      "analyzed_at": "2026-12-02",
+      "text_reviewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "visually_reviewed_pages": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        14,
+        17,
+        18,
+        19
+      ],
+      "metadata_verification": {
+        "pdf": true,
+        "publisher_url": "https://aclanthology.org/2026.findings-acl.928/",
+        "accessed_at": "2026-12-02"
+      },
+      "extraction": {
+        "tool": "PyMuPDF",
+        "version": "1.28.2",
+        "ocr_used": false
+      },
+      "history": []
     }
-  ]
+  ],
+  "last_analysis_date": "2026-12-02"
 }

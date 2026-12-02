@@ -1,10 +1,13 @@
 {
-  "result": "PASS",
-  "source_pdfs": 2,
-  "literature_notes": 2,
-  "markdown_articles": 21,
-  "bibliography_entries": 2,
-  "wikilinks_checked": 203,
-  "errors": [],
+  "result": "FAIL",
+  "source_pdfs": 3,
+  "literature_notes": 3,
+  "markdown_articles": 25,
+  "bibliography_entries": 3,
+  "wikilinks_checked": 297,
+  "errors": [
+    "Source modified: raw/papers/futureinternet-18-00326-v2.pdf",
+    "Source modified: raw/papers/s10462-026-11731-2_reference.pdf"
+  ],
   "limitation": "Structural checks do not validate scientific truth; all articles require human review."
 }

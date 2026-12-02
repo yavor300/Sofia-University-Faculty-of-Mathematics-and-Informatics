@@ -2,7 +2,7 @@
 type: index
 title: Master Thesis Research Knowledge Base
 status: ai-draft
-updated: 2026-11-12
+updated: 2026-12-02
 reading_status: unread
 ---
 
@@ -10,7 +10,9 @@ reading_status: unread
 
 **Topic:** Management and Orchestration of Heterogeneous Autonomous AI Agents with Organizational Memory and Controlled Self-Improvement.
 
-This initial knowledge base analyzes two supplied PDFs totaling 101 pages. All articles are AI drafts for human review. Open `Year-2/Master-Thesis` as the Obsidian vault so that the wiki, bibliography and local PDFs remain together. Start with [[Research-Map]] for the conceptual structure or [[Processing-Report-2026-11-12]] for the processing inventory.
+Базата съдържа бележки за три източника. Последното допълнение е [[Wang-2026-VulAgent]] — първично емпирично изследване на проверка на хипотези в многоагентна система. Новите документи са `ai-draft` / `unread`; вече зададените човешки статуси са запазени. Отворете `Year-2/Master-Thesis` като Obsidian vault. Навигация: [[Research-Map]]; последен отчет: [[Processing-Report-2026-12-02]]; първоначален отчет: [[Processing-Report-2026-11-12]].
+
+**Отворен въпрос за проследимостта:** текущите PDF файлове на SRC-001 и SRC-002 имат различни контролни суми от първоначално анализираните версии. Старите бележки са запазени, но съответствието им с текущите файлове изисква повторна проверка. Виж [[Evidence-and-Uncertainties]] и [[ReReview-Proposals-2026-12-02]].
 
 # Analyzed Literature
 
@@ -18,8 +20,9 @@ This initial knowledge base analyzes two supplied PDFs totaling 101 pages. All a
 | --- | --- | --- | --- |
 | SRC-001 | [[Alaanzy-2026-Autonomous-Agents-Review]] | `alaanzy2026autonomous` | 40-page Article in Press |
 | SRC-002 | [[Zhu-2026-Multi-Agent-Orchestration]] | `zhu2026orchestration` | 61-page local v2 PDF |
+| SRC-003 | [[Wang-2026-VulAgent]] | `wang2026vulagent` | 19 страници; Findings of ACL 2026 |
 
-These are the only analyzed bibliography entries. Other works mentioned within the reviews have not been independently reviewed.
+Това са трите анализирани библиографски записа. Другите цитирани в тях трудове не са независимо прочетени в този корпус. Описанията на SRC-001/002 се отнасят до първоначалния анализ; новите им контролни суми не са приети автоматично.
 
 # Concepts
 
@@ -27,12 +30,13 @@ These are the only analyzed bibliography entries. Other works mentioned within t
 - Collective execution: [[Agent-Orchestration]], [[Agent-Coordination]], [[Agent-Communication]], [[Agent-Interoperability]].
 - Retained knowledge: [[Agent-Memory]], [[Shared-Memory]], [[Organizational-Memory]].
 - Improvement and assessment: [[Controlled-Self-Improvement]], [[Agent-Evaluation]], [[Reliability-and-Fault-Tolerance]].
+- Проверка на агентни твърдения: [[Hypothesis-Validation]].
 
 The organizational-memory and controlled-improvement definitions are provisional thesis synthesis, explicitly distinguished from established findings.
 
 # Synthesis and Research Planning
 
-[[Multi-Agent-Research-Comparison]] connects the literature to [[Research-Gaps]]. The latter contains six candidate opportunities with evidence, questions, proposed experiments and further-review requirements. No field-wide novelty is claimed.
+[[Multi-Agent-Research-Comparison]] свързва трите източника с [[Research-Gaps]]. Към шестте първоначални въпроса е добавен G7 за проверка на хипотези и актуалност на организационната памет. Това са предложения за изследване, а не установени отсъствия в цялата литература.
 
 # Evidence and Maintenance
 
