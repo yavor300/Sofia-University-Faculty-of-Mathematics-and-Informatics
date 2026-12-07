@@ -18,3 +18,4 @@ reading_status: read
 - 2026-11-15 — [[2026-11-15--study-a-MAST-data-cross-framework-analysis|Study A—MAST-Data cross-framework analysis]]
 - 2026-11-15 — [[2026-11-15--study-b-pipeline-portability|Appendix B. Pipeline-Portability Illustration (Study B)]]
 - 2026-11-15 — [[2026-11-15--study-a-study-b-comparison|Study A / Study B comparison in regards to the six-dimension evaluation framework]]
+- 2026-12-07 — [[2026-12-07--vulagent-hypothesis-path|Какво означава path в VulAgent?]]
