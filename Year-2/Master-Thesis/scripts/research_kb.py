@@ -3,7 +3,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["pymupdf==1.28.2", "PyYAML==6.0.3", "bibtexparser==2.1.0"]
 # ///
-"""Read-only source discovery/integrity checks and hash-keyed PDF extraction.
+"""Read-only source checks and hash-keyed PDF/Markdown extraction.
 
 Never writes raw/, articles, bibliography, or the reviewed-source manifest.
 Extraction is a processing aid, not automatic scientific analysis.
@@ -32,18 +32,25 @@ def load_manifest(root):
     return json.loads(path.read_text()) if path.exists() else {'schema_version': 1, 'sources': []}
 
 
+def source_path(source):
+    """Accept generic source_file while preserving legacy PDF records."""
+    return source.get('source_file') or source.get('source_pdf')
+
+
 def inventory(root, manifest):
-    known = {s['source_pdf']: s for s in manifest['sources']}
-    paths = sorted(p for p in (root / 'raw/papers').rglob('*') if p.is_file() and p.suffix.lower() == '.pdf')
+    known = {source_path(s): s for s in manifest['sources']}
+    paths = sorted(p for p in (root / 'raw/papers').rglob('*')
+                   if p.is_file() and p.suffix.lower() in ('.pdf', '.md'))
     rows = []
     for p in paths:
         rel = p.relative_to(root).as_posix()
         digest = sha256(p)
         previous = known.pop(rel, None)
         state = 'new' if previous is None else ('unchanged' if digest == previous['sha256'] else 'modified')
-        rows.append({'source_pdf': rel, 'sha256': digest, 'state': state,
+        rows.append({'source_file': rel, **({'source_pdf': rel} if p.suffix.lower() == '.pdf' else {}),
+                     'sha256': digest, 'state': state,
                      'source_id': previous['source_id'] if previous else None})
-    rows.extend({'source_pdf': p, 'source_id': s['source_id'], 'state': 'missing'} for p, s in sorted(known.items()))
+    rows.extend({'source_file': p, 'source_id': s['source_id'], 'state': 'missing'} for p, s in known.items())
     return rows
 
 
@@ -52,10 +59,10 @@ def extract(root, manifest, selected):
     rows = inventory(root, manifest)
     if selected:
         requested = set(selected)
-        unknown = requested - {r['source_pdf'] for r in rows if r['state'] != 'missing'}
+        unknown = requested - {r['source_file'] for r in rows if r['state'] != 'missing'}
         if unknown:
             raise ValueError(f'Unknown/missing source paths: {sorted(unknown)}')
-        rows = [r for r in rows if r['source_pdf'] in requested]
+        rows = [r for r in rows if r['source_file'] in requested]
     else:
         rows = [r for r in rows if r['state'] in ('new', 'modified')]
     out = root / 'references/extracted'
@@ -65,17 +72,25 @@ def extract(root, manifest, selected):
         if target.exists():
             print(f"CACHED {target.relative_to(root)}")
             continue
-        with pymupdf.open(root / r['source_pdf']) as doc:
-            pages = [{'pdf_page': i + 1, 'text': p.get_text(sort=True)} for i, p in enumerate(doc)]
-            record = dict(source_pdf=r['source_pdf'], sha256=r['sha256'], extractor='PyMuPDF',
-                          extractor_version=pymupdf.VersionBind, metadata=doc.metadata, pages=pages,
-                          warnings=[f"Page {p['pdf_page']}: little extractable text; inspect visually or use OCR"
-                                    for p in pages if len(p['text'].strip()) < 40])
+        source = root / r['source_file']
+        if source.suffix.lower() == '.md':
+            lines = source.read_text(encoding='utf-8').splitlines()
+            record = dict(source_file=r['source_file'], sha256=r['sha256'], extractor='UTF-8 splitlines',
+                          lines=[{'line': i + 1, 'text': line} for i, line in enumerate(lines)], warnings=[])
+            coverage = f'{len(lines)} lines'
+        else:
+            with pymupdf.open(source) as doc:
+                pages = [{'pdf_page': i + 1, 'text': p.get_text(sort=True)} for i, p in enumerate(doc)]
+                record = dict(source_pdf=r['source_file'], sha256=r['sha256'], extractor='PyMuPDF',
+                              extractor_version=pymupdf.VersionBind, metadata=doc.metadata, pages=pages,
+                              warnings=[f"Page {p['pdf_page']}: little extractable text; inspect visually or use OCR"
+                                        for p in pages if len(p['text'].strip()) < 40])
+            coverage = f'{len(pages)} pages'
         # Exclusive creation preserves any existing extraction and all source files.
         with target.open('x', encoding='utf-8') as f:
             json.dump(record, f, ensure_ascii=False, indent=2)
             f.write('\n')
-        print(f"EXTRACTED {r['source_pdf']}: {len(pages)} pages -> {target.relative_to(root)}")
+        print(f"EXTRACTED {r['source_file']}: {coverage} -> {target.relative_to(root)}")
         for warning in record['warnings']:
             print(f'REVIEW {warning}')
 
@@ -107,12 +122,14 @@ def check(root, manifest):
             errors.append(message)
     rows = inventory(root, manifest)
     for r in rows:
-        require(r['state'] == 'unchanged', f"Source {r['state']}: {r['source_pdf']}")
+        require(r['state'] == 'unchanged', f"Source {r['state']}: {r['source_file']}")
     sources = manifest['sources']
-    for field in ('source_id', 'source_pdf', 'citation_key', 'doi', 'sha256', 'literature_note'):
-        vals = [s.get(field) for s in sources]
+    for field in ('source_id', 'source_file', 'citation_key', 'sha256', 'literature_note'):
+        vals = [source_path(s) if field == 'source_file' else s.get(field) for s in sources]
         require(all(vals), f'Manifest has missing {field}')
         require(len(vals) == len(set(vals)), f'Manifest has duplicate {field}')
+    dois = [s['doi'] for s in sources if s.get('doi')]
+    require(len(dois) == len(set(dois)), 'Manifest has duplicate doi')
     bib = bibtexparser.parse_file(str(root / 'references/library.bib'))
     require(not bib.failed_blocks, f'BibTeX parse failures: {len(bib.failed_blocks)}')
     entries = {e.key: e for e in bib.entries}
@@ -185,37 +202,66 @@ def check(root, manifest):
                           'Ограничения', 'Значение за магистърската теза', 'Ключови доказателства',
                           'Свързани понятия', 'Отворени изследователски въпроси', 'Библиографска справка']
     for s in sources:
+        local_path = source_path(s)
+        if not local_path:
+            continue  # Already reported as a missing manifest field.
+        is_markdown = Path(local_path).suffix.lower() == '.md'
+        require(Path(local_path).suffix.lower() in ('.pdf', '.md'), f'Unsupported source: {local_path}')
+        if not s.get('doi'):
+            require(is_markdown and s.get('doi_status') == 'not-listed-on-publisher-page',
+                    f"{s['source_id']}: missing DOI or documented Markdown DOI status")
         p = root / s['literature_note']
         require(p in literature, f"Missing literature note: {s['literature_note']}")
         if p not in literature:
             continue
         meta, body = literature[p]
-        for field in ('authors', 'year', 'doi', 'citation_key', 'source_url', 'source_pdf', 'topics', 'source_id'):
+        for field in ('authors', 'year', 'citation_key', 'source_url', 'topics', 'source_id'):
             require(bool(meta.get(field)), f'{p.name}: missing {field}')
-        for field in ('source_id', 'source_pdf', 'citation_key', 'doi'):
-            require(meta.get(field) == s[field], f'{p.name}: manifest mismatch in {field}')
+        require(source_path(meta) == local_path, f'{p.name}: manifest mismatch in source path')
+        for field in ('source_id', 'citation_key', 'doi'):
+            require(meta.get(field) == s.get(field), f'{p.name}: manifest mismatch in {field}')
+        if not s.get('doi'):
+            require(meta.get('doi_status') == s.get('doi_status'), f'{p.name}: DOI status mismatch')
         headings = set(re.findall(r'^#{1,6}\s+(.+?)\s*$', body, re.M))
         for english, bulgarian in zip(required_sections, bulgarian_sections):
             require(english in headings or bulgarian in headings, f'{p.name}: missing section {english}')
-        require(('PDF p' in body or 'PDF с.' in body)
+        locator_present = ('редове' in body or 'lines' in body) if is_markdown else ('PDF p' in body or 'PDF с.' in body)
+        require(locator_present
                 and ('| Evidence type |' in body or '| Вид доказателство |' in body),
-                f'{p.name}: missing page-referenced evidence table')
+                f'{p.name}: missing source-located evidence table')
         entry = entries.get(s['citation_key'])
         if entry:
             fields = {f.key: f.value for f in entry.fields}
-            venue_field = 'booktitle' if entry.entry_type.lower() == 'inproceedings' else 'journal'
-            for field in ('author', 'title', venue_field, 'year', 'doi', 'url', 'file'):
+            required_fields = ['author', 'title', 'year', 'url', 'file']
+            if is_markdown:
+                require(entry.entry_type.lower() == 'misc', f'{entry.key}: Markdown web source must use misc')
+                required_fields += ['howpublished', 'urldate']
+            else:
+                required_fields += ['booktitle' if entry.entry_type.lower() == 'inproceedings' else 'journal']
+            if s.get('doi'):
+                required_fields.append('doi')
+            for field in required_fields:
                 require(bool(fields.get(field)), f'{entry.key}: missing BibTeX {field}')
-            require(fields.get('doi') == s['doi'], f'{entry.key}: DOI mismatch')
-            require(fields.get('file') == s['source_pdf'], f'{entry.key}: source path mismatch')
+            require(fields.get('doi') == s.get('doi'), f'{entry.key}: DOI mismatch')
+            require(fields.get('file') == local_path, f'{entry.key}: source path mismatch')
             require(fields.get('year') == str(meta['year']), f'{entry.key}: year mismatch')
-        pdf = root / s['source_pdf']
-        if pdf.exists():
-            with pymupdf.open(pdf) as doc:
+        source = root / local_path
+        if source.exists() and is_markdown:
+            line_count = len(source.read_text(encoding='utf-8').splitlines())
+            require(line_count == s.get('line_count') == meta.get('line_count'), f'{p.name}: line-count mismatch')
+            require(s.get('text_reviewed_lines') == [[1, line_count]], f'{p.name}: incomplete recorded line coverage')
+            locators = re.findall(r'(?:редове|lines)\s+(\d+)(?:[–-](\d+))?', prose(body))
+            require(bool(locators), f'{p.name}: missing line references')
+            for start, end in locators:
+                require(1 <= int(start) <= int(end or start) <= line_count, f'{p.name}: invalid line reference {start}-{end}')
+        elif source.exists():
+            with pymupdf.open(source) as doc:
                 require(len(doc) == s['pdf_pages'] == meta.get('pdf_pages'), f'{p.name}: page-count mismatch')
                 require(s.get('text_reviewed_pages') == list(range(1, len(doc) + 1)), f'{p.name}: incomplete recorded text coverage')
                 require(all(1 <= n <= len(doc) for n in s.get('visually_reviewed_pages', [])), f'{p.name}: invalid visual page')
-    result = dict(result='FAIL' if errors else 'PASS', source_pdfs=len(sources),
+    result = dict(result='FAIL' if errors else 'PASS', source_files=len(sources),
+                  source_pdfs=sum(Path(source_path(s) or '').suffix.lower() == '.pdf' for s in sources),
+                  markdown_sources=sum(Path(source_path(s) or '').suffix.lower() == '.md' for s in sources),
                   literature_notes=len(literature), markdown_articles=len(articles),
                   bibliography_entries=len(entries), wikilinks_checked=link_count, errors=errors,
                   limitation='Structural checks do not validate scientific truth; all articles require human review.')
@@ -227,9 +273,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=ROOT, help='Thesis root; defaults to parent of scripts/')
     sub = parser.add_subparsers(dest='command', required=True)
-    sub.add_parser('scan', help='Report new, modified, unchanged and missing PDFs without writing')
-    ext = sub.add_parser('extract', help='Extract new/modified PDFs; never marks a paper analyzed')
-    ext.add_argument('--source', action='append', help='Explicit thesis-relative PDF path; repeatable')
+    sub.add_parser('scan', help='Report new, modified, unchanged and missing PDF/Markdown sources without writing')
+    ext = sub.add_parser('extract', help='Extract new/modified PDF/Markdown sources; never marks a source analyzed')
+    ext.add_argument('--source', action='append', help='Explicit thesis-relative source path; repeatable')
     sub.add_parser('check', help='Read-only wiki, bibliography and source-integrity validation')
     args = parser.parse_args()
     root = args.root.resolve()

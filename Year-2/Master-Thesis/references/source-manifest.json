@@ -227,7 +227,46 @@
         "ocr_used": false
       },
       "history": []
+    },
+    {
+      "source_id": "SRC-004",
+      "citation_key": "runkle2026persistent",
+      "doi": null,
+      "doi_status": "not-listed-on-publisher-page",
+      "source_file": "raw/papers/building-persistent-agents.md",
+      "source_format": "markdown",
+      "publication_type": "industry-whitepaper",
+      "literature_note": "wiki/01-literature/Runkle-2026-Building-Persistent-Agents.md",
+      "sha256": "d251a3ada8d7b6f4fd249c4ed78d8b0e1e7ad6d539a0813df1c805107aeeea07",
+      "line_count": 380,
+      "locator_scheme": "one-based physical UTF-8 text lines including blank lines; no PDF pages",
+      "analysis_status": "ai-draft",
+      "analyzed_at": "2026-12-11",
+      "text_reviewed_lines": [
+        [
+          1,
+          380
+        ]
+      ],
+      "metadata_verification": {
+        "local_copy_has_bibliographic_header": false,
+        "publisher_url": "https://www.langchain.com/blog/building-persistent-agents",
+        "accessed_at": "2026-12-11",
+        "fields_verified": [
+          "title",
+          "authors",
+          "publication_date",
+          "publisher"
+        ],
+        "full_copy_equivalence_verified": false
+      },
+      "extraction": {
+        "tool": "UTF-8 splitlines",
+        "ocr_used": false,
+        "images_reviewed": false
+      },
+      "history": []
     }
   ],
-  "last_analysis_date": "2026-12-02"
+  "last_analysis_date": "2026-12-11"
 }
