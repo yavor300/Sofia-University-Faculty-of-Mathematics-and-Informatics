@@ -1,13 +1,14 @@
 {
   "result": "FAIL",
-  "source_files": 4,
-  "source_pdfs": 3,
+  "source_files": 5,
+  "source_pdfs": 4,
   "markdown_sources": 1,
-  "literature_notes": 4,
-  "markdown_articles": 29,
-  "bibliography_entries": 4,
-  "wikilinks_checked": 388,
+  "literature_notes": 5,
+  "markdown_articles": 33,
+  "bibliography_entries": 5,
+  "wikilinks_checked": 506,
   "errors": [
+    "Source modified: raw/papers/2026.findings-acl-vulagent.928.pdf",
     "Source modified: raw/papers/futureinternet-18-00326-v2.pdf",
     "Source modified: raw/papers/s10462-026-11731-2_reference.pdf"
   ],

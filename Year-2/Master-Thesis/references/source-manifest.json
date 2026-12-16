@@ -266,7 +266,83 @@
         "images_reviewed": false
       },
       "history": []
+    },
+    {
+      "source_id": "SRC-005",
+      "citation_key": "zhang2025gmemory",
+      "doi": "10.48550/arXiv.2506.07398",
+      "source_pdf": "raw/papers/2506.07398v2.pdf",
+      "literature_note": "wiki/01-literature/Zhang-2025-G-Memory.md",
+      "sha256": "63de774e4e3ce854d28b6e61f0d0db14d5b2e6887c3cc8a5ecee66da25c5ea70",
+      "pdf_pages": 24,
+      "source_version": "arXiv-v2-2025-06-16",
+      "publication_type": "preprint",
+      "analysis_status": "ai-draft",
+      "analyzed_at": "2026-12-15",
+      "text_reviewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "visually_reviewed_pages": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "metadata_verification": {
+        "pdf": true,
+        "publisher_url": "https://arxiv.org/abs/2506.07398v2",
+        "accessed_at": "2026-12-15",
+        "fields_verified": [
+          "title",
+          "authors",
+          "year",
+          "arxiv_identifier",
+          "version_date",
+          "doi"
+        ],
+        "peer_review_status": "not-established-for-analyzed-preprint-version"
+      },
+      "extraction": {
+        "tool": "PyMuPDF",
+        "version": "1.28.2",
+        "ocr_used": false
+      },
+      "history": []
     }
   ],
-  "last_analysis_date": "2026-12-11"
+  "last_analysis_date": "2026-12-15"
 }

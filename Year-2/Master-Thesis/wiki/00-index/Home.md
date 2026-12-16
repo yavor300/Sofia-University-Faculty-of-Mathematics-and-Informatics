@@ -2,7 +2,7 @@
 type: index
 title: Master Thesis Research Knowledge Base
 status: ai-draft
-updated: 2026-12-11
+updated: 2026-12-15
 reading_status: unread
 ---
 
@@ -10,9 +10,9 @@ reading_status: unread
 
 **Topic:** Management and Orchestration of Heterogeneous Autonomous AI Agents with Organizational Memory and Controlled Self-Improvement.
 
-Базата съдържа бележки за четири източника. Последното допълнение е [[Runkle-2026-Building-Persistent-Agents]] — индустриален white paper за устойчиво действащи агенти. Видът доказателства е разграничен от емпиричното изследване [[Wang-2026-VulAgent]]. Новите документи са `ai-draft` / `unread`; вече зададените човешки статуси са запазени. Отворете `Year-2/Master-Thesis` като Obsidian vault. Навигация: [[Research-Map]]; последен отчет: [[Processing-Report-2026-12-11]]; първоначален отчет: [[Processing-Report-2026-11-12]].
+Базата знания съдържа пет анализирани източника. Последният е [[Zhang-2025-G-Memory]] — първично емпирично изследване на йерархична колективна памет, анализирано по 24-страничния arXiv v2 от юни 2025 г. Доказателствата му са разграничени от обзорите, [[Wang-2026-VulAgent]] и индустриалния white paper [[Runkle-2026-Building-Persistent-Agents]]. Новите документи са `ai-draft` / `unread`; съществуващите човешки статуси за преглед и прочит са запазени. Отворете `Year-2/Master-Thesis` като Obsidian vault. Навигация: [[Research-Map]]; последен отчет: [[Processing-Report-2026-12-15]]; първоначален отчет: [[Processing-Report-2026-11-12]].
 
-**Отворен въпрос за проследимостта:** текущите PDF файлове на SRC-001 и SRC-002 имат различни контролни суми от първоначално анализираните версии. Старите бележки са запазени, но съответствието им с текущите файлове изисква повторна проверка. Виж [[Evidence-and-Uncertainties]] и [[ReReview-Proposals-2026-12-02]].
+**Отворен въпрос за проследимостта (2026-12-15):** текущите PDF файлове на SRC-001, SRC-002 и SRC-003 се различават от регистрираните им хешове. Предишните анализи са запазени; съответствието им с текущите файлове изисква преглед на версиите. Новият източник G-Memory има отделно записан отпечатък. Виж [[Evidence-and-Uncertainties]] и [[Processing-Report-2026-12-15]].
 
 # Analyzed Literature
 
@@ -22,8 +22,9 @@ reading_status: unread
 | SRC-002 | [[Zhu-2026-Multi-Agent-Orchestration]] | `zhu2026orchestration` | 61-page local v2 PDF |
 | SRC-003 | [[Wang-2026-VulAgent]] | `wang2026vulagent` | 19 страници; Findings of ACL 2026 |
 | SRC-004 | [[Runkle-2026-Building-Persistent-Agents]] | `runkle2026persistent` | Markdown, 380 реда; LangChain, 2026-12-08; индустриален white paper |
+| SRC-005 | [[Zhang-2025-G-Memory]] | `zhang2025gmemory` | 24-страничен arXiv v2, преработен на 2025-06-16; емпирично изследване на памет |
 
-Това са четирите анализирани библиографски записа. Другите цитирани в тях трудове не са независимо прочетени в този корпус. Описанията на SRC-001/002 се отнасят до първоначалния анализ; новите им контролни суми не са приети автоматично.
+Това са петте анализирани библиографски записа. Цитираните в тях трудове не са автоматично независимо прегледани. Описанията на SRC-001/002/003 се отнасят до предишните им анализи; променените отпечатъци не са приети мълчаливо.
 
 # Concepts
 
@@ -33,12 +34,13 @@ reading_status: unread
 - Improvement and assessment: [[Controlled-Self-Improvement]], [[Agent-Evaluation]], [[Reliability-and-Fault-Tolerance]].
 - Проверка на агентни твърдения: [[Hypothesis-Validation]].
 - Работа през множество изпълнения: [[Persistent-Agents]].
+- Колективен опит между задачи: [[Hierarchical-Multi-Agent-Memory]].
 
-The organizational-memory and controlled-improvement definitions are provisional thesis synthesis, explicitly distinguished from established findings.
+Прегледаните дефиниции за организационна памет и контролирано самоусъвършенстване остават работен синтез за тезата. G-Memory добавя конкретна предходна работа за съхранен колективен опит; предложените изменения са в [[ReReview-Proposals-2026-12-15]].
 
 # Synthesis and Research Planning
 
-[[Multi-Agent-Research-Comparison]] свързва четирите източника с [[Research-Gaps]]. Към шестте първоначални въпроса са добавени G7 за актуалност на знанието и G8 за права при отложени действия. Новият индустриален източник стеснява възможните твърдения за новост; интегрирани платформи вече са описани. Това са предложения за изследване, а не установени отсъствия в цялата литература.
+[[Multi-Agent-Research-Comparison]] свързва петте източника с [[Research-Gaps]]. G7 разглежда актуалността на доказателствата, G8 — отложените правомощия, а G9 стеснява предишните въпроси за памет и подобряване до управление при променящи се доказателства. G-Memory превръща йерархичната повторна употреба на опит и извличането според ролята в конкретна предходна работа. Кандидатите за принос са свързани с измеримо приемане, обезсилване и непрекъснатост, а не само с наличие на споделена памет. Това са изследователски предложения, а не установени празноти в цялата област.
 
 # Evidence and Maintenance
 
@@ -47,3 +49,5 @@ Read [[Evidence-and-Uncertainties]] before reusing numerical findings or framewo
 Bibliography: [library.bib](../../references/library.bib). Provenance: [source-manifest.json](../../references/source-manifest.json). Maintenance tool: [research_kb.py](../../scripts/research_kb.py).
 
 Предложенията към прегледаните понятия след SRC-004 са в [[ReReview-Proposals-2026-12-11]].
+
+Предложения за повторен преглед след G-Memory: [[ReReview-Proposals-2026-12-15]]. Пълният списък на промените и границите на проверките са в [[Processing-Report-2026-12-15]].
