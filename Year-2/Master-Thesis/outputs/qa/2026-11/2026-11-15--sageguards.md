@@ -1,6 +1,8 @@
 ---
 type: qa
-title: "Safeguards"
+title: "Защитни механизми"
+aliases:
+  - "Safeguards"
 created: 2026-11-15
 status: human-reviewed
 reading_status: read

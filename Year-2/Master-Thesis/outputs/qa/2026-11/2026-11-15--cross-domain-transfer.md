@@ -1,6 +1,8 @@
 ---
 type: qa
-title: "Cross-domain transfer"
+title: "Пренос между области"
+aliases:
+  - "Cross-domain transfer"
 created: 2026-11-15
 status: human-reviewed
 reading_status: read

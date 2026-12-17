@@ -1,8 +1,10 @@
 ---
 type: concept
-title: Reliability and Fault Tolerance
-status: human-reviewed
-updated: 2026-11-12
+title: Надеждност и отказоустойчивост
+aliases:
+  - Reliability and Fault Tolerance
+status: in-review
+updated: 2026-12-17
 source_ids:
   - SRC-001
   - SRC-002
@@ -13,45 +15,35 @@ definition_status: source-grounded-synthesis
 reading_status: unread
 ---
 
-# Definition
+# Надеждност и отказоустойчивост
 
-The ability to complete or safely terminate assigned work under specified failures, with recovery behavior that preserves required task and state properties. This is an operational thesis definition grounded in the reviews’ failure discussions. [@alaanzy2026autonomous, PDF pp. 28–31, §§9.2–10.2] [@zhu2026orchestration, PDF pp. 21, 28–31, 55–56; Z05, Z10]
+Способност възложената работа да бъде завършена или безопасно прекратена при определени откази, като възстановяването запазва изискваните свойства на задачата и състоянието. Оперативна дефиниция на тезата, основана на обсъждането на отказите в обзорите. [@alaanzy2026autonomous, PDF с. 28–31, §§9.2–10.2] [@zhu2026orchestration, PDF с. 21, 28–31, 55–56; Z05, Z10]
 
-# Technical Explanation
+## Как работи
 
-Failure can occur in an agent, a communication channel, orchestration logic or infrastructure. Recovery must address external side effects as well as saved conversation or graph state; restoring an internal checkpoint does not by itself undo a previously completed external write. [@alaanzy2026autonomous, PDF pp. 28–31, §§9.2–10.2] [@zhu2026orchestration, PDF pp. 21, 28–31, 55–56; Z05, Z10]
+Отказ може да настъпи в агент, комуникационен канал, логиката на оркестрацията или инфраструктурата. Възстановяването трябва да обхваща и външните странични ефекти, не само запазеното състояние на разговора или графа: връщането към вътрешна контролна точка (*checkpoint*) не отменя вече извършен външен запис.
 
-# Relevant Architectures and Mechanisms
+Механизми в корпуса: повторни опити, ограничения на итерациите, валидиране, контролни точки, явно състояние и надзор.
 
-The corpus discusses retries, iteration limits, validation, checkpoints, explicit state and oversight. Proposed handoff controls include attempt identifiers, durable acknowledgements, idempotency or compensation, and bounded retries. Their effectiveness remains to be tested. [@alaanzy2026autonomous, PDF pp. 28–31, §§9.2–10.2] [@zhu2026orchestration, PDF pp. 21, 28–31, 55–56; Z05, Z10]
+## Какво казват източниците
 
-# Evidence from the Analyzed Papers
+| Източник | Акцент |
+| --- | --- |
+| [[Alaanzy-2026-Autonomous-Agents-Review]] | Натрупваща се неопределеност; слабо валидиране при внедряване. |
+| [[Zhu-2026-Multi-Agent-Orchestration]] | По-оперативни категории откази; заместващият експеримент за устойчивост има таванен ефект (Z10). |
 
-- [[Alaanzy-2026-Autonomous-Agents-Review]]: [@alaanzy2026autonomous, PDF pp. 28–31, §§9.2–10.2]
-- [[Zhu-2026-Multi-Agent-Orchestration]]: [@zhu2026orchestration, PDF pp. 21, 28–31, 55–56; Z05, Z10]
+> [!warning] Граници
+> Архитектурните аргументи за резервираност не са измерени гаранции за отказоустойчивост. И двата източника са обзори; цитираните в тях първични изследвания не са прегледани независимо.
 
-These are review-level accounts. Cited primary studies were not independently reviewed here. Proposed mechanisms in this article are analyst synthesis, not reported experimental results.
+> [!tip] Предложение за тезата
+> Контроли при предаване на задача (*handoff*): идентификатори на опитите, устойчиви потвърждения, идемпотентност или компенсация, ограничени повторни опити; ефективността им предстои да се провери. Отказите да се инжектират преди и след страничен ефект, по време на потвърждението и при рестарт на процеса. Дублираните ефекти, загубената работа, забавянето на възстановяването и безопасното прекратяване да се измерват поотделно. Виж [[Research-Gaps#G5 — Надеждно предаване и възобновяване на задачи|G5]].
 
-# Differences in Interpretation
+> [!question] Отворени въпроси
+> Могат ли напредъкът по задачата и произходът на знанието да оцелеят след срив по време на предаване между рамки, без дублирани външни действия?
 
-Ala’anzy emphasizes compound uncertainty and weak deployment validation. Zhu gives more operational failure categories but its stand-in robustness experiment has a ceiling effect. Architectural arguments about redundancy are not measured fault-tolerance guarantees. [@alaanzy2026autonomous, PDF pp. 28–31, §§9.2–10.2] [@zhu2026orchestration, PDF pp. 21, 28–31, 55–56; Z05, Z10]
+> [!todo] Предложени допълнения (чака преглед)
+> - **[[Wang-2026-VulAgent|VulAgent]] (SRC-003):** контекстната проверка на хипотези може да намали необоснованите сигнали, но това измерва надеждността на решенията; статията не оценява възстановяване след срив, повторно изпълнение или отказ на агент. [@wang2026vulagent, PDF с. 6–9]
+> - **[[Runkle-2026-Building-Persistent-Agents|Building Persistent Agents]] (SRC-004):** запазването на състояние и одобрения извън процеса позволява възобновяване според описанието на Agent Server [@runkle2026persistent, редове 222–229]. Аналитична граница: това не доказва точно еднократен външен ефект; такъв инвариант изисква отделна проверка при срив.
+> - **[[Zhang-2025-G-Memory|G-Memory]] (SRC-005):** по-високите резултати в бенчмаркове чрез съхранен опит не установяват възстановяване на процеси, безопасност при конкурентно изпълнение или устойчивост срещу отравяне на паметта; статията признава усилване на компрометирани разсъждения, а съответните контроли изискват отделна оценка. [@zhang2025gmemory, PDF с. 7–9, 15]
 
-# Relevance to the Thesis
-
-**Analyst synthesis / proposed design:** Inject failures before and after a side effect, during acknowledgement, and across process restart. Measure duplicate effects, lost work, recovery delay and safe termination separately.
-
-# Related Concepts
-
-[[Agent-Orchestration]], [[Agent-Interoperability]], [[Agent-Evaluation]]. See [[Multi-Agent-Research-Comparison]] and [[Evidence-and-Uncertainties]].
-
-# Open Questions
-
-**Research hypothesis requiring validation:** Can task progress and knowledge provenance survive a crash during a cross-framework handoff without duplicate external actions?
-
-# Source Citations
-
-[@alaanzy2026autonomous, PDF pp. 28–31, §§9.2–10.2]
-
-[@zhu2026orchestration, PDF pp. 21, 28–31, 55–56; Z05, Z10]
-
-Full bibliographic metadata and local PDF links are in the two literature notes. The scope is the supplied PDF versions, not current framework documentation.
+Свързани: [[Agent-Orchestration]], [[Agent-Interoperability]], [[Agent-Evaluation]], [[Persistent-Agents]], [[Multi-Agent-Research-Comparison]], [[Evidence-and-Uncertainties]].

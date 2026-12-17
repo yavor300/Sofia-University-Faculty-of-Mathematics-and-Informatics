@@ -1,8 +1,10 @@
 ---
 type: concept
-title: Agent Communication
-status: human-reviewed
-updated: 2026-11-12
+title: Комуникация между агенти
+aliases:
+  - Agent Communication
+status: in-review
+updated: 2026-12-17
 source_ids:
   - SRC-001
   - SRC-002
@@ -13,45 +15,32 @@ definition_status: source-grounded-synthesis
 reading_status: understood
 ---
 
-# Definition
+# Определение
 
-The exchange of messages, artifacts and task status between agents. It includes both the transport of content and the interpretation of that content in a coordination process. [@alaanzy2026autonomous, PDF pp. 15, 20, §§4.5, 6.4] [@zhu2026orchestration, PDF pp. 4–5, 22–27, 29–31; Z04]
+Обмен на съобщения, артефакти и статус на задачи между агенти. Обхваща както преноса на съдържанието, така и тълкуването му в процеса на координация. [@alaanzy2026autonomous, PDF с. 15, 20, §§4.5, 6.4] [@zhu2026orchestration, PDF с. 4–5, 22–27, 29–31; Z04]
 
-# Technical Explanation
+# Механизми
 
-Natural-language flexibility, structured schemas, selective delivery and authenticated identity address different problems. A message can be correctly authenticated while still carrying misleading or adversarial content. [@alaanzy2026autonomous, PDF pp. 15, 20, §§4.5, 6.4] [@zhu2026orchestration, PDF pp. 4–5, 22–27, 29–31; Z04]
+Гъвкавостта на естествения език, структурираните схеми, селективната доставка и удостоверената самоличност решават различни проблеми. Правилно удостоверено съобщение може да носи подвеждащо или враждебно съдържание.
 
-# Relevant Architectures and Mechanisms
+| Източник | Какво разглежда |
+| --- | --- |
+| [[Zhu-2026-Multi-Agent-Orchestration]] | Разпращане до всички (*broadcast*), от точка до точка и публикуване–абониране (*publish–subscribe*); структурирани артефакти; обмен на задачи на ниво протокол (Z04). |
+| [[Alaanzy-2026-Autonomous-Agents-Review]] | Съчетаване на семантично разсъждение със структурирана координация. |
 
-Zhu discusses broadcast, point-to-point and publish–subscribe messaging, structured artifacts, and protocol-level task exchanges. Ala’anzy discusses combining semantic reasoning with structured coordination. [@alaanzy2026autonomous, PDF pp. 15, 20, §§4.5, 6.4] [@zhu2026orchestration, PDF pp. 4–5, 22–27, 29–31; Z04]
+Ala’anzy сравнява комуникационните техники чрез приложни изследвания; Zhu дава повече детайли за протоколи и рамки. Нито един от обзорите не установява универсална схема на съобщенията за организационно знание.
 
-# Evidence from the Analyzed Papers
+> [!warning] Ниво на доказателствата
+> И двата източника са обзори; цитираните първични изследвания не са преглеждани самостоятелно. Обхватът са предоставените PDF версии, не актуалната документация на рамките.
 
-- [[Alaanzy-2026-Autonomous-Agents-Review]]: [@alaanzy2026autonomous, PDF pp. 15, 20, §§4.5, 6.4]
-- [[Zhu-2026-Multi-Agent-Orchestration]]: [@zhu2026orchestration, PDF pp. 4–5, 22–27, 29–31; Z04]
+> [!tip] Предложение за тезата
+> Обвивка на съобщението (*envelope*) с идентификатор на задачата, подател, получател, версия на артефакта, произход (*provenance*) и обхват на правомощията. Валидирането на съдържанието да се оценява отделно от проверката на самоличността.
 
-These are review-level accounts. Cited primary studies were not independently reviewed here. Proposed mechanisms in this article are analyst synthesis, not reported experimental results.
+> [!question] Отворени въпроси
+> Колко семантичен контекст може да се пропусне при предаване на задача (*handoff*), без да се промени тълкуването ѝ от получателя? (хипотеза за валидиране)
 
-# Differences in Interpretation
+> [!todo] Предложени допълнения (чака преглед)
+> - [[Wang-2026-VulAgent|VulAgent]]: агентите обменят структурирани сигнали, предпоставки, пътища и решения с препратки към код — аргумент за явни договори; разминаванията между JSON примерите изискват проверка на съвместимостта в реализацията. [@wang2026vulagent, PDF с. 15, 17–19; V-U3–V-U4]
+> - [[Zhang-2025-G-Memory|G-Memory]]: графите на изказванията записват говорещия агент, съдържанието на съобщенията и моделираните зависимости; записаното влияние е част от представянето, а не независимо установен причинен ефект или комуникационен протокол. [@zhang2025gmemory, PDF с. 4]
 
-Ala’anzy compares communication techniques through application studies; Zhu gives more protocol and framework detail. Neither review establishes a universal message schema for organizational knowledge. [@alaanzy2026autonomous, PDF pp. 15, 20, §§4.5, 6.4] [@zhu2026orchestration, PDF pp. 4–5, 22–27, 29–31; Z04]
-
-# Relevance to the Thesis
-
-**Analyst synthesis / proposed design:** Define an envelope for task ID, sender, recipient, artifact version, provenance and authority scope. Evaluate content validation separately from identity checks. These fields are proposed for the thesis.
-
-# Related Concepts
-
-[[Agent-Interoperability]], [[Shared-Memory]], [[Reliability-and-Fault-Tolerance]]. See [[Multi-Agent-Research-Comparison]] and [[Evidence-and-Uncertainties]].
-
-# Open Questions
-
-**Research hypothesis requiring validation:** How much semantic context can a handoff omit without changing the receiver’s interpretation of the task?
-
-# Source Citations
-
-[@alaanzy2026autonomous, PDF pp. 15, 20, §§4.5, 6.4]
-
-[@zhu2026orchestration, PDF pp. 4–5, 22–27, 29–31; Z04]
-
-Full bibliographic metadata and local PDF links are in the two literature notes. The scope is the supplied PDF versions, not current framework documentation.
+Свързани: [[Agent-Interoperability|оперативна съвместимост]], [[Shared-Memory|споделена памет]], [[Reliability-and-Fault-Tolerance|надеждност и отказоустойчивост]], [[Multi-Agent-Research-Comparison|сравнение на изследванията]], [[Evidence-and-Uncertainties|доказателства и неопределености]]

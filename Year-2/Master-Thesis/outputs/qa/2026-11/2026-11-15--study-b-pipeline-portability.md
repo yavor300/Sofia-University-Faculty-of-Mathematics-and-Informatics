@@ -1,6 +1,8 @@
 ---
 type: qa
-title: "Appendix B. Pipeline-Portability Illustration (Study B)"
+title: "Приложение B — преносимост на pipeline (Study B)"
+aliases:
+  - "Appendix B. Pipeline-Portability Illustration (Study B)"
 created: 2026-11-15
 status: human-reviewed
 reading_status: read

@@ -1,6 +1,8 @@
 ---
 type: qa
-title: "The Adaptivity Dimension"
+title: "Измерението „адаптивност“"
+aliases:
+  - "The Adaptivity Dimension"
 created: 2026-11-15
 status: human-reviewed
 reading_status: read

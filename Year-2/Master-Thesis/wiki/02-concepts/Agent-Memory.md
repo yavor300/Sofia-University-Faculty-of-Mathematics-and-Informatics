@@ -1,8 +1,10 @@
 ---
 type: concept
-title: Agent Memory
-status: human-reviewed
-updated: 2026-11-12
+title: Агентна памет
+aliases:
+  - Agent Memory
+status: in-review
+updated: 2026-12-17
 source_ids:
   - SRC-001
   - SRC-002
@@ -13,45 +15,32 @@ definition_status: source-grounded-synthesis
 reading_status: read
 ---
 
-# Definition
+# Определение
 
-Retained information used beyond the immediate input to support later reasoning or action. Ala’anzy et al. distinguish implicit model knowledge, explicit external/context storage, and agentic memory that is revised across episodes. [@alaanzy2026autonomous, PDF pp. 13, 19–20, §§4.3, 6.3; A04] [@zhu2026orchestration, PDF pp. 27–28, 47–48; Z05]
+Запазена информация, използвана отвъд непосредствения вход за последващо разсъждение или действие. Ala’anzy et al. различават неявно знание на модела, явно външно или контекстно съхранение и агентна памет, която се ревизира между епизоди. [@alaanzy2026autonomous, PDF с. 13, 19–20, §§4.3, 6.3; A04] [@zhu2026orchestration, PDF с. 27–28, 47–48; Z05]
 
-# Technical Explanation
+# Механизми
 
-Memory analysis should separate what is stored, how it is retrieved, and how updates are admitted. Persistence alone does not establish factual validity, useful retrieval or stable behavior after repeated updates. [@alaanzy2026autonomous, PDF pp. 13, 19–20, §§4.3, 6.3; A04] [@zhu2026orchestration, PDF pp. 27–28, 47–48; Z05]
+Анализът на паметта разделя три въпроса: какво се съхранява, как се извлича и как се допускат обновявания. Самото запазване не доказва фактическа валидност, полезно извличане или стабилно поведение след многократни обновявания.
 
-# Relevant Architectures and Mechanisms
+Обзорите разглеждат контекстни истории, външни хранилища, графи на знанието, епизодична обратна връзка, обобщаване и контролни точки (*checkpoints*). Дългосрочното изпълнение може да изисква и запазване на състава на екипа (*roster*) и на научената координационна политика.
 
-The reviews discuss context histories, external stores, knowledge graphs, episodic feedback, summarization and checkpoints. Long-horizon execution may additionally require persistence of the roster and learned coordination policy. [@alaanzy2026autonomous, PDF pp. 13, 19–20, §§4.3, 6.3; A04] [@zhu2026orchestration, PDF pp. 27–28, 47–48; Z05]
+# Разлики между източниците
 
-# Evidence from the Analyzed Papers
+[[Alaanzy-2026-Autonomous-Agents-Review|Ala’anzy et al. 2026]] класифицират паметта по представяне и времева ревизия; [[Zhu-2026-Multi-Agent-Orchestration|Zhu et al. 2026]] наблягат на състоянието на изпълнение, селективния достъп и възобновяването. Контролна точка на работния поток не е автоматично преизползваема единица знание.
 
-- [[Alaanzy-2026-Autonomous-Agents-Review]]: [@alaanzy2026autonomous, PDF pp. 13, 19–20, §§4.3, 6.3; A04]
-- [[Zhu-2026-Multi-Agent-Orchestration]]: [@zhu2026orchestration, PDF pp. 27–28, 47–48; Z05]
+> [!warning] Ниво на доказателствата
+> И двата източника са обзори; цитираните първични изследвания не са преглеждани самостоятелно. Обхватът са предоставените PDF версии, не актуалната документация на рамките.
 
-These are review-level accounts. Cited primary studies were not independently reviewed here. Proposed mechanisms in this article are analyst synthesis, not reported experimental results.
+> [!tip] Предложение за тезата
+> Локалното за задачата състояние, преизползваемото знание и версиите на политиките да се представят отделно и да се свързват чрез произход (*provenance*). Приносът на паметта да се измерва чрез аблация, вместо да се приема, че извличането е полезно.
 
-# Differences in Interpretation
+> [!question] Отворени въпроси
+> Кои запазени елементи остават полезни след замяна на агент или промяна в разпределението на задачите? (хипотеза за валидиране)
 
-Ala’anzy classifies memory by representation and temporal revision; Zhu emphasizes execution state, selective access and resumption. A checkpoint of workflow state is not automatically a reusable knowledge item. [@alaanzy2026autonomous, PDF pp. 13, 19–20, §§4.3, 6.3; A04] [@zhu2026orchestration, PDF pp. 27–28, 47–48; Z05]
+> [!todo] Предложени допълнения (чака преглед)
+> - [[Wang-2026-VulAgent|VulAgent]]: извлеченият проектен контекст не демонстрира памет, която се обновява и използва между задачи; версионираното съхраняване на проверени предпоставки е възможно разширение, изискващо отделен експеримент (вж. [[Research-Gaps#G7 — Проверка на хипотези и актуалност на организационната памет|G7]]). [@wang2026vulagent, PDF с. 9, 15–16]
+> - [[Runkle-2026-Building-Persistent-Agents|Building Persistent Agents]] (индустриален white paper): контролната точка пази напредъка на изпълнението, а паметта между задачи — предпочитания и знания; фоновото обобщаване на паметта не гарантира по-добро поведение и трябва да се оценява за регресии. [@runkle2026persistent, редове 103–126, 188–195, 222–225, 292–313]
+> - [[Zhang-2025-G-Memory|G-Memory]]: опитът между задачи се запазва в свързани графи на изказванията, заявките и изводите; извличането подава съкратени подробности за сътрудничеството и абстрактни поуки, приспособени към ролите. Кеширането на крайни отговори не е единствената реализирана форма на многоагентна памет. [@zhang2025gmemory, PDF с. 4–6, 18–24]
 
-# Relevance to the Thesis
-
-**Analyst synthesis / proposed design:** Represent task-local state, reusable knowledge and policy versions separately, with provenance linking them. Measure memory contribution through an ablation rather than assuming retrieval is beneficial.
-
-# Related Concepts
-
-[[Shared-Memory]], [[Organizational-Memory]], [[Controlled-Self-Improvement]]. See [[Multi-Agent-Research-Comparison]] and [[Evidence-and-Uncertainties]].
-
-# Open Questions
-
-**Research hypothesis requiring validation:** Which retained items remain useful after agent replacement or a change in task distribution?
-
-# Source Citations
-
-[@alaanzy2026autonomous, PDF pp. 13, 19–20, §§4.3, 6.3; A04]
-
-[@zhu2026orchestration, PDF pp. 27–28, 47–48; Z05]
-
-Full bibliographic metadata and local PDF links are in the two literature notes. The scope is the supplied PDF versions, not current framework documentation.
+Свързани: [[Shared-Memory|споделена памет]], [[Organizational-Memory|организационна памет]], [[Controlled-Self-Improvement|контролирано самоусъвършенстване]], [[Multi-Agent-Research-Comparison|сравнение на изследванията]], [[Evidence-and-Uncertainties|доказателства и неопределености]]

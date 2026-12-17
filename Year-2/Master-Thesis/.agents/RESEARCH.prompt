@@ -66,38 +66,28 @@ Include YAML frontmatter with:
 - topics
 - status: ai-draft
 
-Each literature note must contain:
+Do not force a fixed template. Choose the structure that
+fits the publication (empirical study, survey, white paper)
+and create a section only when it carries real value.
 
-# Overview
-A clear academic summary of the paper.
+Keep only knowledge useful for understanding, analysing,
+or later citing the source:
+- a short "> [!abstract] Накратко" summary at the top;
+- the core idea, method or architecture, key numbers
+  with their caveats, and thesis relevance;
+- a limitations section ("Ограничения") with a table of
+  own observations (IDs such as Z-U1) and what to verify;
+- an evidence table with stable IDs (e.g. Z01), a header
+  containing "| Вид доказателство |" and "PDF с." /
+  "редове" locators, because concept notes cite these IDs;
+- a compact bibliographic reference (DOI, citation key,
+  local source link).
 
-# Research Problem
-What problem are the authors addressing?
-
-# Research Objectives
-The main research goals.
-
-# Methodology
-Research methods, architecture, experiments,
-or systematic review procedures.
-
-# Proposed Architecture or Approach
-Describe the technical approach in detail.
-
-# Key Contributions
-The most important scientific contributions.
-
-# Results and Findings
-Summarize the actual findings and their evidence.
-
-# Related Concepts
-Link relevant concepts using Obsidian [[wikilinks]].
-
-# Open Research Questions
-Identify questions worth investigating further.
-
-# Bibliographic Reference
-Include DOI, citation key, and source PDF path.
+Avoid long generic summaries, repeated disclaimers and
+provenance boilerplate already kept in
+references/source-manifest.json. Mark own interpretation
+with "> [!note]" / "> [!tip]" callouts instead of
+repeating it in every paragraph.
 
 Use original analysis and paraphrasing rather than
 copying extended passages from the papers.
@@ -149,16 +139,12 @@ Extract concepts relevant to the thesis, including:
 Only create a concept article when supported by
 the analyzed sources.
 
-Each concept article should contain:
-- Definition
-- Technical explanation
-- Relevant architectures and mechanisms
-- Evidence from the analyzed papers
-- Differences in interpretation between papers
-- Relevance to the thesis
-- Related concepts
-- Open questions
-- Source citations
+Concept articles are short and have no fixed template:
+definition, mechanisms, what each source says (with
+citations), differences between sources if any, thesis
+relevance and open questions. Cite each locator once,
+not after every paragraph. Integrate new evidence into
+the text instead of appending dated sections.
 
 Differentiate established scientific findings from
 your own synthesis and proposed research hypotheses.
@@ -171,7 +157,7 @@ Do not duplicate entire literature summaries.
 
 Create:
 
-wiki/05-comparisons/Multi-Agent-Research-Comparison.md
+wiki/03-synthesis/Multi-Agent-Research-Comparison.md
 
 Compare the analyzed papers across:
 
@@ -201,7 +187,7 @@ capability of the underlying technology.
 
 Create:
 
-wiki/06-research-gaps/Research-Gaps.md
+wiki/03-synthesis/Research-Gaps.md
 
 Identify potential research opportunities related to:
 
@@ -228,8 +214,7 @@ not as proven gaps in the entire research field.
 
 Create or update:
 
-wiki/00-index/Home.md
-wiki/00-index/Research-Map.md
+wiki/00-index/Home.md (single hub: map, sources, concepts, gaps)
 
 Use Obsidian-compatible [[wikilinks]].
 
@@ -291,6 +276,8 @@ Write all generated research articles in academic Bulgarian.
 
 Keep the structure compatible with Obsidian,
 Git, and future LaTeX thesis development.
+
+File and folder names stay in English; content is in Bulgarian.
 
 Proceed with analyzing the PDFs currently available
 in raw/papers/.

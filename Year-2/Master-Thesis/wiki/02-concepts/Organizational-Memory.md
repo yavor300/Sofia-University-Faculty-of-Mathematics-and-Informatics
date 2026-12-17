@@ -1,8 +1,10 @@
 ---
 type: concept
-title: Organizational Memory
-status: human-reviewed
-updated: 2026-11-12
+title: Организационна памет
+aliases:
+  - Organizational Memory
+status: in-review
+updated: 2026-12-17
 source_ids:
   - SRC-001
   - SRC-002
@@ -13,45 +15,36 @@ definition_status: provisional-thesis-synthesis
 reading_status: unread
 ---
 
-# Definition
+# Организационна памет
 
-**Provisional thesis definition:** persistent, governed knowledge and experience that outlive individual agent instances and can support later collective work. The supplied sources motivate this definition through agentic memory and long-horizon state; neither establishes this as a validated organizational-memory theory. [@alaanzy2026autonomous, PDF p. 19, §6.3; A04] [@zhu2026orchestration, PDF pp. 27–28, 47–48, §§7.1.1, 10.7; Z05]
+**Работна дефиниция на тезата:** устойчиво, управлявано знание и опит, които надживяват отделните инстанции на агентите и могат да подпомагат последваща колективна работа. Източниците мотивират дефиницията чрез агентната памет и дългосрочното състояние; нито един не я установява като валидирана теория за организационната памет. [@alaanzy2026autonomous, PDF с. 19, §6.3; A04] [@zhu2026orchestration, PDF с. 27–28, 47–48, §§7.1.1, 10.7; Z05]
 
-# Technical Explanation
+## Механизми
 
-The proposed distinction is institutional reuse: retention needs ownership, provenance, access policy, revision history and criteria for accepting lessons. A shared transcript is only one possible input, not sufficient evidence of organizational learning. [@alaanzy2026autonomous, PDF p. 19, §6.3; A04] [@zhu2026orchestration, PDF pp. 27–28, 47–48, §§7.1.1, 10.7; Z05]
+Отличителният белег е институционалната повторна употреба: съхраняването изисква собственост, произход, политика за достъп, история на ревизиите и критерии за приемане на поуки. Споделеният транскрипт е само един възможен вход, а не достатъчно доказателство за организационно учене.
 
-# Relevant Architectures and Mechanisms
+Механизми в източниците: агентна памет между епизоди, селективно споделено състояние, устойчиво запазване на състава от агенти (*roster*) и на политиките. [@alaanzy2026autonomous, PDF с. 19, §6.3; A04] [@zhu2026orchestration, PDF с. 27–28, 47–48, §§7.1.1, 10.7; Z05]
 
-Source mechanisms include cross-episode agentic memory, selective shared state and persistence of agent rosters and policies. Proposed additions are evidence-linked knowledge records, conflict-preserving revisions and an admission process for reusable lessons. [@alaanzy2026autonomous, PDF p. 19, §6.3; A04] [@zhu2026orchestration, PDF pp. 27–28, 47–48, §§7.1.1, 10.7; Z05]
+## Какво казват източниците
 
-# Evidence from the Analyzed Papers
+| Източник | Акцент |
+| --- | --- |
+| [[Alaanzy-2026-Autonomous-Agents-Review]] | Слабо валидиране на самопреработваща се памет (A04). |
+| [[Zhu-2026-Multi-Agent-Orchestration]] | Свързаност между памет и координация; отклонение между сесиите (Z05). |
 
-- [[Alaanzy-2026-Autonomous-Agents-Review]]: [@alaanzy2026autonomous, PDF p. 19, §6.3; A04]
-- [[Zhu-2026-Multi-Agent-Orchestration]]: [@zhu2026orchestration, PDF pp. 27–28, 47–48, §§7.1.1, 10.7; Z05]
+> [!warning] Граници
+> И двата източника са обзори; цитираните в тях първични изследвания не са прегледани независимо. Те не оценяват комбинирания механизъм за управление, предложен тук.
 
-These are review-level accounts. Cited primary studies were not independently reviewed here. Proposed mechanisms in this article are analyst synthesis, not reported experimental results.
+> [!tip] Предложение за тезата
+> Кандидат-граница на приноса: да се покаже дали управляваната повторна употреба между хетерогенни, заменяеми агенти подобрява непрекъснатостта, като ограничава разпространението на остаряло или погрешно знание. Предложени механизми: записи на знание, свързани с доказателства; ревизии, които запазват конфликтите; процес за приемане на поуки за повторна употреба. Виж [[Research-Gaps#G2 — Устойчива организационна памет|G2]].
 
-# Differences in Interpretation
+> [!question] Отворени въпроси
+> - Могат ли проверката на произхода и прегледът да намалят вредната повторна употреба, без да отнемат по-голямата част от ползата на паметта?
+> - Коя литература за организационно учене трябва да ограничи тази дефиниция?
 
-Ala’anzy identifies weak validation of self-revising memory. Zhu identifies memory–coordination coupling and cross-session drift. They do not evaluate the combined governance mechanism proposed here. [@alaanzy2026autonomous, PDF p. 19, §6.3; A04] [@zhu2026orchestration, PDF pp. 27–28, 47–48, §§7.1.1, 10.7; Z05]
+> [!todo] Предложени допълнения (чака преглед)
+> - **[[Wang-2026-VulAgent|VulAgent]] (SRC-003):** извлеченият проектен контекст не демонстрира памет, която се обновява и използва между задачи; версионираното съхраняване на проверени предпоставки е възможно разширение, изискващо отделен експеримент (G7). [@wang2026vulagent, PDF с. 9, 15–16]
+> - **[[Runkle-2026-Building-Persistent-Agents|Building Persistent Agents]] (SRC-004):** в Deep Agents организационно обхванатата памет обикновено е само за четене, а агентната памет се споделя между потребители [@runkle2026persistent, редове 190–195, 262–267]. Наш синтез: обхватът на видимост трябва да се различава от произхода, валидирането и актуалността на знанието.
+> - **[[Zhang-2025-G-Memory|G-Memory]] (SRC-005):** изрично се основава на теорията за организационната памет и емпирично оценява йерархия на колективния опит; изводите пазят връзки към подкрепящи заявки. Конкретна предходна работа за дефиницията на тезата; ревизията на доказателствата, приемането според политики и връщането към предходна версия остават отделни предложени изисквания. Цитираната организационна теория не е прегледана независимо. [@zhang2025gmemory, PDF с. 1–6, 7–9, 15]
 
-# Relevance to the Thesis
-
-**Analyst synthesis / proposed design:** This is a candidate contribution boundary: demonstrate whether governed reuse across heterogeneous, replaceable agents improves continuity while limiting stale or erroneous knowledge propagation.
-
-# Related Concepts
-
-[[Agent-Memory]], [[Shared-Memory]], [[Controlled-Self-Improvement]], [[Research-Gaps]]. See [[Multi-Agent-Research-Comparison]] and [[Evidence-and-Uncertainties]].
-
-# Open Questions
-
-**Research hypothesis requiring validation:** Can provenance and review gates reduce harmful reuse without removing most of memory’s benefit? Which organizational-learning literature should constrain this definition?
-
-# Source Citations
-
-[@alaanzy2026autonomous, PDF p. 19, §6.3; A04]
-
-[@zhu2026orchestration, PDF pp. 27–28, 47–48, §§7.1.1, 10.7; Z05]
-
-Full bibliographic metadata and local PDF links are in the two literature notes. The scope is the supplied PDF versions, not current framework documentation.
+Свързани: [[Agent-Memory]], [[Shared-Memory]], [[Hierarchical-Multi-Agent-Memory]], [[Controlled-Self-Improvement]], [[Research-Gaps]], [[Multi-Agent-Research-Comparison]], [[Evidence-and-Uncertainties]].

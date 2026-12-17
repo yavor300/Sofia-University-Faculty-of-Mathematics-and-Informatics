@@ -1,53 +1,83 @@
 ---
 type: index
-title: Master Thesis Research Knowledge Base
+title: Начало — Knowledge Base за магистърската теза
+aliases:
+  - Master Thesis Research Knowledge Base
+  - Research Map
 status: ai-draft
-updated: 2026-12-15
 reading_status: unread
+updated: 2026-12-17
 ---
 
-# Master Thesis Research Knowledge Base
+> [!abstract] Тема
+> **Управление и оркестрация на хетерогенни автономни AI агенти с организационна памет и контролирано самоусъвършенстване.**
+> Задание: [MasterThesisAssignment](../../docs/MasterThesisAssignment.md) · [PreMasterThesisAssignment](../../docs/PreMasterThesisAssignment.md)
 
-**Topic:** Management and Orchestration of Heterogeneous Autonomous AI Agents with Organizational Memory and Controlled Self-Improvement.
+Отвори `Year-2/Master-Thesis` като Obsidian vault. Път през базата: **литература → понятия → сравнение → празноти**. Преди да преизползваш числа, виж [[Evidence-and-Uncertainties]] — три PDF файла се различават от анализираните версии.
 
-Базата знания съдържа пет анализирани източника. Последният е [[Zhang-2025-G-Memory]] — първично емпирично изследване на йерархична колективна памет, анализирано по 24-страничния arXiv v2 от юни 2025 г. Доказателствата му са разграничени от обзорите, [[Wang-2026-VulAgent]] и индустриалния white paper [[Runkle-2026-Building-Persistent-Agents]]. Новите документи са `ai-draft` / `unread`; съществуващите човешки статуси за преглед и прочит са запазени. Отворете `Year-2/Master-Thesis` като Obsidian vault. Навигация: [[Research-Map]]; последен отчет: [[Processing-Report-2026-12-15]]; първоначален отчет: [[Processing-Report-2026-11-12]].
+# Карта
 
-**Отворен въпрос за проследимостта (2026-12-15):** текущите PDF файлове на SRC-001, SRC-002 и SRC-003 се различават от регистрираните им хешове. Предишните анализи са запазени; съответствието им с текущите файлове изисква преглед на версиите. Новият източник G-Memory има отделно записан отпечатък. Виж [[Evidence-and-Uncertainties]] и [[Processing-Report-2026-12-15]].
+```mermaid
+flowchart LR
+  A[Ala’anzy 2026 — обзор] --> C[Понятия за агенти и координация]
+  Z[Zhu 2026 — обзор на оркестрацията] --> C
+  W[VulAgent — емпирично] --> H[Проверка на хипотези]
+  P[Runkle 2026 — white paper] --> PA[Устойчиви агенти]
+  GM[G-Memory — емпирично] --> HM[Йерархична памет]
+  A --> M[Памет и самоусъвършенстване]
+  Z --> M
+  PA --> M
+  HM --> M
+  H --> E[Оценяване и надеждност]
+  PA --> E
+  C --> X[Сравнение на източниците]
+  M --> X
+  E --> X
+  X --> G[Изследователски празноти G1–G9]
+```
 
-# Analyzed Literature
+# Литература
 
-| Source ID | Literature note | Citation key | Source version |
-| --- | --- | --- | --- |
-| SRC-001 | [[Alaanzy-2026-Autonomous-Agents-Review]] | `alaanzy2026autonomous` | 40-page Article in Press |
-| SRC-002 | [[Zhu-2026-Multi-Agent-Orchestration]] | `zhu2026orchestration` | 61-page local v2 PDF |
-| SRC-003 | [[Wang-2026-VulAgent]] | `wang2026vulagent` | 19 страници; Findings of ACL 2026 |
-| SRC-004 | [[Runkle-2026-Building-Persistent-Agents]] | `runkle2026persistent` | Markdown, 380 реда; LangChain, 2026-12-08; индустриален white paper |
-| SRC-005 | [[Zhang-2025-G-Memory]] | `zhang2025gmemory` | 24-страничен arXiv v2, преработен на 2025-06-16; емпирично изследване на памет |
+| ID | Бележка | Вид | Ключ | Основни понятия |
+| --- | --- | --- | --- | --- |
+| SRC-001 | [[Alaanzy-2026-Autonomous-Agents-Review]] | обзор, Article in Press | `alaanzy2026autonomous` | [[Autonomous-AI-Agents]], [[Multi-Agent-Systems]], [[Agent-Memory]], [[Agent-Coordination]], [[Agent-Evaluation]] |
+| SRC-002 | [[Zhu-2026-Multi-Agent-Orchestration]] | обзор, Future Internet | `zhu2026orchestration` | [[Agent-Orchestration]], [[Agent-Communication]], [[Agent-Interoperability]], [[Shared-Memory]], [[Controlled-Self-Improvement]], [[Reliability-and-Fault-Tolerance]] |
+| SRC-003 | [[Wang-2026-VulAgent]] | емпирично, Findings of ACL | `wang2026vulagent` | [[Hypothesis-Validation]], [[Multi-Agent-Systems]], [[Agent-Orchestration]], [[Agent-Evaluation]] |
+| SRC-004 | [[Runkle-2026-Building-Persistent-Agents]] | индустриален white paper | `runkle2026persistent` | [[Persistent-Agents]], [[Agent-Memory]], [[Organizational-Memory]], [[Reliability-and-Fault-Tolerance]] |
+| SRC-005 | [[Zhang-2025-G-Memory]] | емпирично, arXiv preprint | `zhang2025gmemory` | [[Hierarchical-Multi-Agent-Memory]], [[Organizational-Memory]], [[Shared-Memory]], [[Controlled-Self-Improvement]] |
 
-Това са петте анализирани библиографски записа. Цитираните в тях трудове не са автоматично независимо прегледани. Описанията на SRC-001/002/003 се отнасят до предишните им анализи; променените отпечатъци не са приети мълчаливо.
+Библиография: [library.bib](../../references/library.bib) · Произход и хешове: [source-manifest.json](../../references/source-manifest.json)
 
-# Concepts
+# Понятия
 
-- Foundations: [[Autonomous-AI-Agents]], [[Multi-Agent-Systems]].
-- Collective execution: [[Agent-Orchestration]], [[Agent-Coordination]], [[Agent-Communication]], [[Agent-Interoperability]].
-- Retained knowledge: [[Agent-Memory]], [[Shared-Memory]], [[Organizational-Memory]].
-- Improvement and assessment: [[Controlled-Self-Improvement]], [[Agent-Evaluation]], [[Reliability-and-Fault-Tolerance]].
-- Проверка на агентни твърдения: [[Hypothesis-Validation]].
-- Работа през множество изпълнения: [[Persistent-Agents]].
-- Колективен опит между задачи: [[Hierarchical-Multi-Agent-Memory]].
+| Група | Бележки |
+| --- | --- |
+| Основи | [[Autonomous-AI-Agents]] · [[Multi-Agent-Systems]] |
+| Колективно изпълнение | [[Agent-Orchestration]] · [[Agent-Coordination]] · [[Agent-Communication]] · [[Agent-Interoperability]] |
+| Памет и знание | [[Agent-Memory]] · [[Shared-Memory]] · [[Organizational-Memory]] · [[Hierarchical-Multi-Agent-Memory]] |
+| Работа във времето | [[Persistent-Agents]] |
+| Подобряване и оценка | [[Controlled-Self-Improvement]] · [[Hypothesis-Validation]] · [[Agent-Evaluation]] · [[Reliability-and-Fault-Tolerance]] |
 
-Прегледаните дефиниции за организационна памет и контролирано самоусъвършенстване остават работен синтез за тезата. G-Memory добавя конкретна предходна работа за съхранен колективен опит; предложените изменения са в [[ReReview-Proposals-2026-12-15]].
+Бележките с `[!todo]` блок съдържат предложени допълнения, които чакат твоя преглед.
 
-# Synthesis and Research Planning
+# Изследователски въпроси
 
-[[Multi-Agent-Research-Comparison]] свързва петте източника с [[Research-Gaps]]. G7 разглежда актуалността на доказателствата, G8 — отложените правомощия, а G9 стеснява предишните въпроси за памет и подобряване до управление при променящи се доказателства. G-Memory превръща йерархичната повторна употреба на опит и извличането според ролята в конкретна предходна работа. Кандидатите за принос са свързани с измеримо приемане, обезсилване и непрекъснатост, а не само с наличие на споделена памет. Това са изследователски предложения, а не установени празноти в цялата област.
+| Група понятия | Въпрос | Празнота |
+| --- | --- | --- |
+| Оркестрация и съвместимост | Каква семантика на задачата оцелява при преминаване между среди за изпълнение? | [[Research-Gaps#G1 — Семантика на оркестрацията между рамки\|G1]] |
+| Организационна памет | Какво оцелява при смяна на агент/сесия и остава надеждно? | [[Research-Gaps#G2 — Устойчива организационна памет\|G2]] |
+| Комуникация и споделена памет | Могат ли различни агенти да тълкуват и ревизират един артефакт последователно? | [[Research-Gaps#G3 — Споделяне на знание между хетерогенни агенти\|G3]] |
+| Контролирано подобряване | Как полезните промени се приемат без неприемливи регресии? | [[Research-Gaps#G4 — Контролирана еволюция на агентните възможности\|G4]] |
+| Надеждност и устойчивост | Какво става, когато изпълнението спре между ефекта и потвърждението му? | [[Research-Gaps#G5 — Надеждно предаване и възобновяване на задачи\|G5]] |
+| Оценка и произход | Различават ли измерванията липсваща телеметрия от успешно поведение? | [[Research-Gaps#G6 — Валидиране и одитируемост при променящи се екипи\|G6]] |
+| Проверка и актуалност | Как се преоценява решение, когато предпоставките му се променят? | [[Research-Gaps#G7 — Проверка на хипотези и актуалност на организационната памет\|G7]] |
+| Права и отложено изпълнение | Остава ли действие разрешено след промяна на правата или в друга среда? | [[Research-Gaps#G8 — Права и отложени действия при устойчиво изпълнение\|G8]] |
+| Йерархична памет | Запазват ли поуките полезността си при обезсилване на остаряла подкрепа? | [[Research-Gaps#G9 — Управление на йерархична памет при променящи се доказателства\|G9]] |
 
-# Evidence and Maintenance
+Синтез: [[Multi-Agent-Research-Comparison]] → [[Research-Gaps]]. Празнотите са хипотези за проверка, не установени празноти в цялата област.
 
-Read [[Evidence-and-Uncertainties]] before reusing numerical findings or framework classifications. [[Research-Workflow]] explains source fingerprints, incremental extraction, preservation of reviewed articles and integrity checks.
+# Работа с базата
 
-Bibliography: [library.bib](../../references/library.bib). Provenance: [source-manifest.json](../../references/source-manifest.json). Maintenance tool: [research_kb.py](../../scripts/research_kb.py).
-
-Предложенията към прегледаните понятия след SRC-004 са в [[ReReview-Proposals-2026-12-11]].
-
-Предложения за повторен преглед след G-Memory: [[ReReview-Proposals-2026-12-15]]. Пълният списък на промените и границите на проверките са в [[Processing-Report-2026-12-15]].
+- [Въпроси и отговори](../../outputs/qa/index.md) — запазени отговори на изследователски въпроси.
+- [[Research-Workflow]] — как се добавя нов източник, проверки и дневник на промените.
+- [[Evidence-and-Uncertainties]] — версии на източниците и отворени неопределености.

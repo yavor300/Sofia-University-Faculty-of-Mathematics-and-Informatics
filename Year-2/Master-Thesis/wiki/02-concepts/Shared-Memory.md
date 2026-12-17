@@ -1,8 +1,10 @@
 ---
 type: concept
-title: Shared Memory
-status: human-reviewed
-updated: 2026-11-12
+title: Споделена памет
+aliases:
+  - Shared Memory
+status: in-review
+updated: 2026-12-17
 source_ids:
   - SRC-001
   - SRC-002
@@ -13,45 +15,34 @@ definition_status: source-grounded-synthesis
 reading_status: unread
 ---
 
-# Definition
+# Споделена памет
 
-Information made accessible to more than one agent for coordination or later reuse. This describes access scope and does not specify a particular storage technology or consistency model. [@alaanzy2026autonomous, PDF pp. 16, 19, §§5.1, 6.3] [@zhu2026orchestration, PDF pp. 21, 27–28, §§5.8, 7.1; Z05]
+Информация, достъпна за повече от един агент за координация или последваща повторна употреба. Понятието описва обхвата на достъпа, а не конкретна технология за съхранение или модел на съгласуваност. [@alaanzy2026autonomous, PDF с. 16, 19, §§5.1, 6.3] [@zhu2026orchestration, PDF с. 21, 27–28, §§5.8, 7.1; Z05]
 
-# Technical Explanation
+## Как работи
 
-Concurrent agents may require common task state while retaining private information. Selective visibility and retrieval can reduce irrelevant context, but create questions about missing dependencies and conflicting updates. [@alaanzy2026autonomous, PDF pp. 16, 19, §§5.1, 6.3] [@zhu2026orchestration, PDF pp. 21, 27–28, §§5.8, 7.1; Z05]
+Конкурентно работещите агенти може да се нуждаят от общо състояние на задачата, като същевременно пазят частна информация. Селективната видимост и извличане намаляват нерелевантния контекст, но пораждат въпроси за липсващи зависимости и конфликтни обновявания.
 
-# Relevant Architectures and Mechanisms
+## Какво казват източниците
 
-Zhu surveys typed state with reducers, persistent sessions, role-filtered publish–subscribe artifacts and external memory. Ala’anzy’s architecture permits responsibilities to be shared among agents but does not prescribe a consistency protocol. [@alaanzy2026autonomous, PDF pp. 16, 19, §§5.1, 6.3] [@zhu2026orchestration, PDF pp. 21, 27–28, §§5.8, 7.1; Z05]
+| Източник | Механизми | Акцент |
+| --- | --- | --- |
+| [[Zhu-2026-Multi-Agent-Orchestration]] | Типизирано състояние с редуктори (*reducers*), устойчиви сесии, артефакти тип publish–subscribe, филтрирани по роля, външна памет. | Оперативен достъп и управление на състоянието. |
+| [[Alaanzy-2026-Autonomous-Agents-Review]] | Архитектурата допуска споделяне на отговорности между агенти, без да предписва протокол за съгласуваност. | Представяне на паметта. |
 
-# Evidence from the Analyzed Papers
+[@alaanzy2026autonomous, PDF с. 16, 19, §§5.1, 6.3] [@zhu2026orchestration, PDF с. 21, 27–28, §§5.8, 7.1; Z05]. И двата източника са обзори; цитираните в тях първични изследвания не са прегледани независимо.
 
-- [[Alaanzy-2026-Autonomous-Agents-Review]]: [@alaanzy2026autonomous, PDF pp. 16, 19, §§5.1, 6.3]
-- [[Zhu-2026-Multi-Agent-Orchestration]]: [@zhu2026orchestration, PDF pp. 21, 27–28, §§5.8, 7.1; Z05]
+> [!note] Интерпретация
+> Споделеното състояние на изпълнение и дългосрочното [[Organizational-Memory|организационно знание]] трябва да се разграничават в тезата, дори ако едно хранилище реализира и двете.
 
-These are review-level accounts. Cited primary studies were not independently reviewed here. Proposed mechanisms in this article are analyst synthesis, not reported experimental results.
+> [!tip] Предложение за тезата
+> Явна собственост върху записа, версионирани артефакти и откриване на конфликти. Да се оценяват конкурентни противоречиви обновявания, вместо да се приема, че общата база данни създава съгласие.
 
-# Differences in Interpretation
+> [!question] Отворени въпроси
+> Кои гаранции за съгласуваност са нужни за надеждно предаване на задача (*handoff*) и кое знание търпи забавено разпространение?
 
-Ala’anzy emphasizes memory representation; Zhu emphasizes operational access and state management. Shared execution state and long-term organizational knowledge should be distinguished in the thesis even if one store implements both. [@alaanzy2026autonomous, PDF pp. 16, 19, §§5.1, 6.3] [@zhu2026orchestration, PDF pp. 21, 27–28, §§5.8, 7.1; Z05]
+> [!todo] Предложени допълнения (чака преглед)
+> - **[[Runkle-2026-Building-Persistent-Agents|Building Persistent Agents]] (SRC-004):** в Deep Agents организационно обхванатата памет обикновено е само за четене, а агентната памет се споделя между потребители [@runkle2026persistent, редове 190–195, 262–267]. Наш синтез: обхватът на видимост трябва да се различава от произхода, валидирането и актуалността на знанието.
+> - **[[Zhang-2025-G-Memory|G-Memory]] (SRC-005):** споделеният предишен опит може да се филтрира в различна памет според ролята. Общото съхранение и еднаквият контекст за всеки агент са различни проектни решения; връзките към подкрепящи епизоди дават проследимост на извличането, а не удостоверяване на правилността на поуката. [@zhang2025gmemory, PDF с. 4–6, 24]
 
-# Relevance to the Thesis
-
-**Analyst synthesis / proposed design:** Propose explicit write ownership, versioned artifacts and conflict detection. Evaluate concurrent contradictory updates rather than assuming a shared database creates agreement.
-
-# Related Concepts
-
-[[Agent-Memory]], [[Organizational-Memory]], [[Agent-Communication]]. See [[Multi-Agent-Research-Comparison]] and [[Evidence-and-Uncertainties]].
-
-# Open Questions
-
-**Research hypothesis requiring validation:** Which consistency guarantees are needed for a reliable handoff, and which knowledge can tolerate delayed propagation?
-
-# Source Citations
-
-[@alaanzy2026autonomous, PDF pp. 16, 19, §§5.1, 6.3]
-
-[@zhu2026orchestration, PDF pp. 21, 27–28, §§5.8, 7.1; Z05]
-
-Full bibliographic metadata and local PDF links are in the two literature notes. The scope is the supplied PDF versions, not current framework documentation.
+Свързани: [[Agent-Memory]], [[Organizational-Memory]], [[Hierarchical-Multi-Agent-Memory]], [[Agent-Communication]], [[Multi-Agent-Research-Comparison]], [[Evidence-and-Uncertainties]].

@@ -1,6 +1,8 @@
 ---
 type: qa
-title: "Study A / Study B comparison in regards to the six-dimension evaluation framework"
+title: "Сравнение на Study A и Study B спрямо шестизмерната рамка за оценка"
+aliases:
+  - "Study A / Study B comparison in regards to the six-dimension evaluation framework"
 created: 2026-11-15
 status: human-reviewed
 reading_status: read

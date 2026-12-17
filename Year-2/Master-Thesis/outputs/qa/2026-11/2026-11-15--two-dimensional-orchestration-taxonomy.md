@@ -1,6 +1,8 @@
 ---
 type: qa
-title: "Learned coordination as the most expressive runtime-adaptivity"
+title: "Двуизмерна таксономия на оркестрацията"
+aliases:
+  - "Two-dimensional orchestration taxonomy"
 created: 2026-11-15
 status: human-reviewed
 reading_status: read

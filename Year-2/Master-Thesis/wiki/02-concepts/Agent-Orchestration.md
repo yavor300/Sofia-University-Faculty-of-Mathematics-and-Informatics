@@ -1,8 +1,10 @@
 ---
 type: concept
-title: Agent Orchestration
-status: human-reviewed
-updated: 2026-11-12
+title: Оркестрация на агенти
+aliases:
+  - Agent Orchestration
+status: in-review
+updated: 2026-12-17
 source_ids:
   - SRC-001
   - SRC-002
@@ -13,45 +15,32 @@ definition_status: source-grounded-synthesis
 reading_status: unread
 ---
 
-# Definition
+# Определение
 
-The management of task decomposition/allocation, communication and context, persistent state, execution order, and error recovery. This operational definition follows Zhu et al. [@alaanzy2026autonomous, PDF pp. 14–15, Tables 3–4; A03] [@zhu2026orchestration, PDF pp. 2, 8–15, 27–29; Z02, Z05]
+Управление на декомпозицията и разпределението на задачи, комуникацията и контекста, устойчивото състояние, реда на изпълнение и възстановяването след грешки. Операционното определение следва Zhu et al. [@zhu2026orchestration, PDF с. 2, 8–15, 27–29; Z02, Z05] [@alaanzy2026autonomous, PDF с. 14–15, табл. 3–4; A03]
 
-# Technical Explanation
+# Механизми
 
-Separate permitted communication/delegation structure from the policy selecting the next action. Runtime routing, changing membership and learning a coordination policy are distinct operations. [@alaanzy2026autonomous, PDF pp. 14–15, Tables 3–4; A03] [@zhu2026orchestration, PDF pp. 2, 8–15, 27–29; Z02, Z05]
+Разрешената структура на комуникация и делегиране се разграничава от политиката, която избира следващото действие. Рутирането по време на изпълнение, промяната на състава и обучението на координационна политика са различни операции.
 
-# Relevant Architectures and Mechanisms
+Централизиран супервизор, йерархични екипи, координация между равноправни агенти и техните комбинации могат да бъдат статични или адаптивни. Явният граф на задачите е една възможна реализация; управлението чрез разговор или чрез роли са други разгледани абстракции.
 
-Centralized supervisors, hierarchical teams, peer coordination and combinations can each be static or adaptive. An explicit task graph is one implementation option; conversation or role-based control are other surveyed abstractions. [@alaanzy2026autonomous, PDF pp. 14–15, Tables 3–4; A03] [@zhu2026orchestration, PDF pp. 2, 8–15, 27–29; Z02, Z05]
+# Разлики между източниците
 
-# Evidence from the Analyzed Papers
+[[Alaanzy-2026-Autonomous-Agents-Review|Ala’anzy et al. 2026]] използват категориите централизирана, децентрализирана и хибридна координация. [[Zhu-2026-Multi-Agent-Orchestration|Zhu et al. 2026]] разделят топологията от адаптивността и третират хибридите като комбинации. Следователно „хибридна“ не е синоним на „адаптивна“.
 
-- [[Alaanzy-2026-Autonomous-Agents-Review]]: [@alaanzy2026autonomous, PDF pp. 14–15, Tables 3–4; A03]
-- [[Zhu-2026-Multi-Agent-Orchestration]]: [@zhu2026orchestration, PDF pp. 2, 8–15, 27–29; Z02, Z05]
+> [!warning] Уговорки
+> Някои примерни класификации на Zhu са непоследователни: класифицира се конкретното поведение, а не името на рамката. И двата източника са обзори; цитираните първични изследвания не са преглеждани самостоятелно, а обхватът са предоставените PDF версии.
 
-These are review-level accounts. Cited primary studies were not independently reviewed here. Proposed mechanisms in this article are analyst synthesis, not reported experimental results.
+> [!tip] Предложение за тезата
+> Правомощията за управление, жизненият цикъл на задачата, отговорността за повторните опити, условията за спиране и границите на запазване на състоянието да се специфицират независимо от модела на всеки изпълнител.
 
-# Differences in Interpretation
+> [!question] Отворени въпроси
+> Може ли независим от рамката оркестратор да запази семантиката на задачата при замяна на изпълнител или при възобновяване в друга среда за изпълнение? (хипотеза за валидиране)
 
-Ala’anzy uses centralized/decentralized/hybrid categories; Zhu separates topology from adaptivity and treats hybrids as combinations. Hybrid is therefore not a synonym for adaptive. Zhu’s own example assignments are sometimes inconsistent; classify concrete behavior rather than a framework name. [@alaanzy2026autonomous, PDF pp. 14–15, Tables 3–4; A03] [@zhu2026orchestration, PDF pp. 2, 8–15, 27–29; Z02, Z05]
+> [!todo] Предложени допълнения (чака преглед)
+> - [[Wang-2026-VulAgent|VulAgent]]: централен процес с избор на анализатори, обединяване на сигнали, конструиране на хипотези и последователно валидиране; изборът на роли зависи от входа, а основните етапи са предварително зададени. [@wang2026vulagent, PDF с. 3–5, 15, 17]
+> - [[Runkle-2026-Building-Persistent-Agents|Building Persistent Agents]] (индустриален white paper): при устойчиво действащи агенти оркестрацията включва събития, самостоятелно планиране, опашки и промяна на задачата по време на изпълнение; разграничението harness/runtime е полезно функционално разлагане, а не универсална спецификация. [@runkle2026persistent, редове 151–184, 202–229]
+> - [[Zhang-2025-G-Memory|G-Memory]]: обогатява няколко приемащи рамки в началото на заявката и обновява паметта след изпълнение; йерархията на паметта е отделна от комуникационния граф на приемащата система и не установява новообучена политика за рутиране или едновременно съвместно изпълнение в хетерогенни среди. [@zhang2025gmemory, PDF с. 4–7, 16]
 
-# Relevance to the Thesis
-
-**Analyst synthesis / proposed design:** Specify control authority, task lifecycle, retry ownership, stop conditions and persistence boundaries independently of the model used by each worker.
-
-# Related Concepts
-
-[[Agent-Coordination]], [[Agent-Interoperability]], [[Reliability-and-Fault-Tolerance]]. See [[Multi-Agent-Research-Comparison]] and [[Evidence-and-Uncertainties]].
-
-# Open Questions
-
-**Research hypothesis requiring validation:** Can a framework-neutral orchestrator preserve task semantics when a worker is replaced or a task resumes on a different runtime?
-
-# Source Citations
-
-[@alaanzy2026autonomous, PDF pp. 14–15, Tables 3–4; A03]
-
-[@zhu2026orchestration, PDF pp. 2, 8–15, 27–29; Z02, Z05]
-
-Full bibliographic metadata and local PDF links are in the two literature notes. The scope is the supplied PDF versions, not current framework documentation.
+Свързани: [[Agent-Coordination|координация на агенти]], [[Agent-Interoperability|оперативна съвместимост]], [[Reliability-and-Fault-Tolerance|надеждност и отказоустойчивост]], [[Multi-Agent-Research-Comparison|сравнение на изследванията]], [[Evidence-and-Uncertainties|доказателства и неопределености]]

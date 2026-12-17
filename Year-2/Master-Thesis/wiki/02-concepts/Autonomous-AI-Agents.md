@@ -1,8 +1,10 @@
 ---
 type: concept
-title: Autonomous AI Agents
-status: human-reviewed
-updated: 2026-11-12
+title: Автономни AI агенти
+aliases:
+  - Autonomous AI Agents
+status: in-review
+updated: 2026-12-17
 source_ids:
   - SRC-001
   - SRC-002
@@ -13,45 +15,30 @@ definition_status: source-grounded-synthesis
 reading_status: unread
 ---
 
-# Definition
+# Определение
 
-A goal-directed computational system that perceives an environment and acts over time with some independence from continuous human direction. This is the classical account as presented by the review, not a newly verified reading of its foundational references. [@alaanzy2026autonomous, PDF pp. 2, 12–13, §§1, 4.1–4.3; A02] [@zhu2026orchestration, PDF pp. 2, 4–5, §§1–2]
+Целенасочена изчислителна система, която възприема среда и действа във времето с известна независимост от непрекъснато човешко ръководство. Това е класическото определение във вида, в който го представя обзорът; основополагащите му източници не са проверени самостоятелно. [@alaanzy2026autonomous, PDF с. 2, 12–13, §§1, 4.1–4.3; A02] [@zhu2026orchestration, PDF с. 2, 4–5, §§1–2]
 
-# Technical Explanation
+# Механизми
 
-An LLM can supply reasoning while external mechanisms provide perception, memory and actions. The presence of a language model or a single tool call alone does not establish persistent autonomy. [@alaanzy2026autonomous, PDF pp. 2, 12–13, §§1, 4.1–4.3; A02] [@zhu2026orchestration, PDF pp. 2, 4–5, §§1–2]
+LLM може да осигурява разсъждението, докато външни механизми осигуряват възприятие, памет и действия. Наличието на езиков модел или едно извикване на инструмент не доказва устойчива автономност.
 
-# Relevant Architectures and Mechanisms
+# Източници
 
-Ala’anzy et al. use profile, memory, planning, action and security as conceptual responsibilities. Zhu et al. introduce an LLM-centered perception/memory/action account before discussing orchestration. [@alaanzy2026autonomous, PDF pp. 2, 12–13, §§1, 4.1–4.3; A02] [@zhu2026orchestration, PDF pp. 2, 4–5, §§1–2]
+| Източник | Подход |
+| --- | --- |
+| [[Alaanzy-2026-Autonomous-Agents-Review]] | Профил, памет, планиране, действие и сигурност като концептуални отговорности; акцент върху автономност, социална способност, реактивност и проактивност. |
+| [[Zhu-2026-Multi-Agent-Orchestration]] | LLM-центриран модел „възприятие – памет – действие“ като въведение към оркестрацията; акцент върху оперативната инфраструктура (*scaffolding*). |
 
-# Evidence from the Analyzed Papers
+Описанията са на различни нива на абстракция и не предполагат конкуриращи се реализации.
 
-- [[Alaanzy-2026-Autonomous-Agents-Review]]: [@alaanzy2026autonomous, PDF pp. 2, 12–13, §§1, 4.1–4.3; A02]
-- [[Zhu-2026-Multi-Agent-Orchestration]]: [@zhu2026orchestration, PDF pp. 2, 4–5, §§1–2]
+> [!warning] Ниво на доказателствата
+> И двата източника са обзори; цитираните първични изследвания не са преглеждани самостоятелно. Обхватът са предоставените PDF версии, не актуалната документация на рамките.
 
-These are review-level accounts. Cited primary studies were not independently reviewed here. Proposed mechanisms in this article are analyst synthesis, not reported experimental results.
+> [!tip] Предложение за тезата
+> Автономността да се операционализира чрез продължаване на задачата във времето (*task persistence*), разрешени действия, точки на ескалация и наблюдаемо преследване на цел, вместо „агентен“ да се използва като неизмерен етикет.
 
-# Differences in Interpretation
+> [!question] Отворени въпроси
+> Кои действия могат да протичат без намеса и кои наблюдаеми критерии отличават агент от фиксиран конвейер (*pipeline*)? (хипотеза за валидиране)
 
-Ala’anzy emphasizes autonomy, social ability, reactivity and proactiveness; Zhu concentrates on operational scaffolding. These descriptions operate at different abstraction levels and need not imply competing implementations. [@alaanzy2026autonomous, PDF pp. 2, 12–13, §§1, 4.1–4.3; A02] [@zhu2026orchestration, PDF pp. 2, 4–5, §§1–2]
-
-# Relevance to the Thesis
-
-**Analyst synthesis / proposed design:** Operationalize autonomy through task persistence, permitted actions, escalation points and observable goal pursuit, rather than using “agentic” as an unmeasured label.
-
-# Related Concepts
-
-[[Multi-Agent-Systems]], [[Agent-Memory]], [[Controlled-Self-Improvement]]. See [[Multi-Agent-Research-Comparison]] and [[Evidence-and-Uncertainties]].
-
-# Open Questions
-
-**Research hypothesis requiring validation:** Which actions can proceed without intervention, and which observable criteria distinguish an agent from a fixed pipeline?
-
-# Source Citations
-
-[@alaanzy2026autonomous, PDF pp. 2, 12–13, §§1, 4.1–4.3; A02]
-
-[@zhu2026orchestration, PDF pp. 2, 4–5, §§1–2]
-
-Full bibliographic metadata and local PDF links are in the two literature notes. The scope is the supplied PDF versions, not current framework documentation.
+Свързани: [[Multi-Agent-Systems|многоагентни системи]], [[Agent-Memory|агентна памет]], [[Controlled-Self-Improvement|контролирано самоусъвършенстване]], [[Multi-Agent-Research-Comparison|сравнение на изследванията]], [[Evidence-and-Uncertainties|доказателства и неопределености]]

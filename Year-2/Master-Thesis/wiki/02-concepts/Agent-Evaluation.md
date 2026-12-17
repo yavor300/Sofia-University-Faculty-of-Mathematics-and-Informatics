@@ -1,8 +1,10 @@
 ---
 type: concept
-title: Agent Evaluation
-status: human-reviewed
-updated: 2026-11-12
+title: Оценяване на агенти
+aliases:
+  - Agent Evaluation
+status: in-review
+updated: 2026-12-17
 source_ids:
   - SRC-001
   - SRC-002
@@ -13,45 +15,33 @@ definition_status: source-grounded-synthesis
 reading_status: understood
 ---
 
-# Definition
+# Определение
 
-The assessment of task outcomes, process behavior, resource use, reliability and oversight under stated conditions. The two sources propose complementary but different six-dimensional frameworks. [@alaanzy2026autonomous, PDF pp. 17–18, 26–30; A06, A09, A10] [@zhu2026orchestration, PDF pp. 34–40, 53–56; Z06–Z10]
+Оценка на резултатите от задачите, поведението в процеса, използването на ресурси, надеждността и надзора при явно заявени условия. Двата източника предлагат допълващи се, но различни шестмерни рамки. [@alaanzy2026autonomous, PDF с. 17–18, 26–30; A06, A09, A10] [@zhu2026orchestration, PDF с. 34–40, 53–56; Z06–Z10]
 
-# Technical Explanation
+# Рамки в източниците
 
-Ala’anzy: task performance, efficiency, quality, robustness, safety and interpretability. Zhu: task performance, coordination efficiency, scalability, robustness, cost efficiency and emergent behavior. Shared names do not establish identical measurement definitions. [@alaanzy2026autonomous, PDF pp. 17–18, 26–30; A06, A09, A10] [@zhu2026orchestration, PDF pp. 34–40, 53–56; Z06–Z10]
+| | [[Alaanzy-2026-Autonomous-Agents-Review]] | [[Zhu-2026-Multi-Agent-Orchestration]] |
+| --- | --- | --- |
+| Измерения | изпълнение на задачата, ефективност, качество, устойчивост на смущения (*robustness*), безопасност, интерпретируемост | изпълнение на задачата, координационна ефективност, мащабируемост, устойчивост на смущения, ценова ефективност, емергентно поведение |
+| Валидиране | концептуален синтез без независимо валидиране | части са операционализирани чрез архивни траси и отделна малка демонстрация на живо; зависимост от формата и ефект на тавана |
 
-# Relevant Architectures and Mechanisms
+Еднаквите имена на измерения не означават еднакви дефиниции на измерването. Нито един от източниците не демонстрира цялостно дългосрочно оценяване на системата, разглеждана в тезата.
 
-Zhu’s formal metrics include useful-message token fraction, tokens versus agent count, perturbed/baseline success and off-plan message fraction. Its empirical role-tag/retry proxies do not implement the full formal constructs. Denominator-zero cases and “usefulness” annotation require an explicit evaluation protocol. [@alaanzy2026autonomous, PDF pp. 17–18, 26–30; A06, A09, A10] [@zhu2026orchestration, PDF pp. 34–40, 53–56; Z06–Z10]
+Формалните метрики на Zhu включват дял на токените в полезни съобщения, растеж на токените спрямо броя агенти, отношение на успеваемостта при смущения към базовата и дял на съобщенията извън плана. Емпиричните заместители (*proxies*) — етикети на роли и повторни опити — не реализират пълните формални конструкти. Случаите с нулев знаменател и анотирането на „полезност“ изискват явен протокол за оценяване.
 
-# Evidence from the Analyzed Papers
+> [!warning] Ниво на доказателствата
+> И двата източника са обзори; цитираните първични изследвания не са преглеждани самостоятелно. Обхватът са предоставените PDF версии, не актуалната документация на рамките.
 
-- [[Alaanzy-2026-Autonomous-Agents-Review]]: [@alaanzy2026autonomous, PDF pp. 17–18, 26–30; A06, A09, A10]
-- [[Zhu-2026-Multi-Agent-Orchestration]]: [@zhu2026orchestration, PDF pp. 34–40, 53–56; Z06–Z10]
+> [!tip] Предложение за тезата
+> Фиксиран набор от задачи и съпоставими бюджети, съчетани с тестове при рестарт, инжектиране на откази, версионирани промптове и модели, повторни изпълнения и проверени от човек извадки от трасите. Отделно да се измерват успехът на задачата, точността на възобновяването, грешките в паметта и регресиите след обновяване.
 
-These are review-level accounts. Cited primary studies were not independently reviewed here. Proposed mechanisms in this article are analyst synthesis, not reported experimental results.
+> [!question] Отворени въпроси
+> Може ли обща схема на трасите да осигури сравними процесни метрики между различни среди за изпълнение (*runtimes*), без липсващата телеметрия да се тълкува като нулеви допълнителни разходи? (хипотеза за валидиране)
 
-# Differences in Interpretation
+> [!todo] Предложени допълнения (чака преглед)
+> - [[Wang-2026-VulAgent|VulAgent]]: FPR, F1 и правилната класификация на двойки (P-C) трябва да се отчитат заедно — при oracle-CWE по-ниският FPR е съпроводен с по-ниски P-C и F1 спрямо директна оценка; изходните токени нарастват спрямо базовите методи. [@wang2026vulagent, PDF с. 5, 8–9, табл. 6]
+> - [[Runkle-2026-Building-Persistent-Agents|Building Persistent Agents]] (индустриален white paper): добър краен отговор не изключва излишни извиквания или неправомерни действия; предложено изискване е междинните действия и отложените резултати да се свързват с версията на паметта и политиките. [@runkle2026persistent, редове 298–313]
+> - [[Zhang-2025-G-Memory|G-Memory]]: успеваемост за ALFWorld, напредък за ScienceWorld/PDDL, пълно съвпадение за HotpotQA/FEVER; водещите подобрения 20.89 и 10.12 са процентни пунктове спрямо липса на памет. Пълната инициализация на паметта, хронологичното разделяне, неопределеността при повторения и отчитането на поддръжката изискват одит. [@zhang2025gmemory, PDF с. 7–9, 15, 18–20; G-U1–G-U4]
 
-Ala’anzy’s framework is a conceptual synthesis without independent validation. Zhu operationalizes parts using archived traces and a separate small live illustration, with format dependence and ceiling effects. Neither demonstrates an end-to-end long-horizon evaluation of the thesis system. [@alaanzy2026autonomous, PDF pp. 17–18, 26–30; A06, A09, A10] [@zhu2026orchestration, PDF pp. 34–40, 53–56; Z06–Z10]
-
-# Relevance to the Thesis
-
-**Analyst synthesis / proposed design:** Combine a fixed task set and matched budgets with restart tests, fault injection, versioned prompts/models, repeated trials and human-audited trace samples. Separate task success, resumption fidelity, memory errors and update regressions. These are proposed measures.
-
-# Related Concepts
-
-[[Reliability-and-Fault-Tolerance]], [[Agent-Orchestration]], [[Controlled-Self-Improvement]]. See [[Multi-Agent-Research-Comparison]] and [[Evidence-and-Uncertainties]].
-
-# Open Questions
-
-**Research hypothesis requiring validation:** Can a common trace schema support comparable process metrics across runtimes without confusing missing telemetry with zero overhead?
-
-# Source Citations
-
-[@alaanzy2026autonomous, PDF pp. 17–18, 26–30; A06, A09, A10]
-
-[@zhu2026orchestration, PDF pp. 34–40, 53–56; Z06–Z10]
-
-Full bibliographic metadata and local PDF links are in the two literature notes. The scope is the supplied PDF versions, not current framework documentation.
+Свързани: [[Reliability-and-Fault-Tolerance|надеждност и отказоустойчивост]], [[Agent-Orchestration|оркестрация на агенти]], [[Controlled-Self-Improvement|контролирано самоусъвършенстване]], [[Multi-Agent-Research-Comparison|сравнение на изследванията]], [[Evidence-and-Uncertainties|доказателства и неопределености]]

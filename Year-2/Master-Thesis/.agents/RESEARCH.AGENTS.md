@@ -48,11 +48,13 @@ When new sources are provided:
 7. Detect contradictions and research gaps.
 8. Update navigation and index files.
 9. Run knowledge-base integrity checks.
-10. Produce a change report.
+10. Add a row to the changelog in wiki/00-index/Research-Workflow.md
+    (no separate processing-report files; Git keeps the details).
 
 ## Output Standards
 
 - Write research content in academic Bulgarian.
+- Keep file and folder names in English.
 - Prefer precise technical language.
 - Preserve source attribution.
 - Use evidence before interpretation.
@@ -82,8 +84,9 @@ Rules:
 4. Never silently overwrite human-reviewed content.
 
 5. If new evidence requires changes to a human-reviewed
-   document, propose the changes for approval and flag
-   the document for re-review.
+   document, propose the changes for approval inside that
+   document as a "> [!todo] Предложени допълнения (чака
+   преглед)" callout and set status: in-review.
 
 6. Preserve human annotations and review metadata.
 

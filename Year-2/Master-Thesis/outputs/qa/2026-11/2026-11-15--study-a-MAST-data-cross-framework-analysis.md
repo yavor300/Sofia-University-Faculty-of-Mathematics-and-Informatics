@@ -1,6 +1,8 @@
 ---
 type: qa
-title: "Study A—MAST-Data cross-framework analysis"
+title: "Study A — анализ на MAST-Data между рамки"
+aliases:
+  - "Study A—MAST-Data cross-framework analysis"
 created: 2026-11-15
 status: human-reviewed
 reading_status: read

@@ -1,6 +1,8 @@
 ---
 type: qa
-title: "Table 7 Cross-domain capability map"
+title: "Табл. 7 — карта на възможностите по области"
+aliases:
+  - "Table 7 Cross-domain capability map"
 created: 2026-11-14
 status: human-reviewed
 reading_status: read

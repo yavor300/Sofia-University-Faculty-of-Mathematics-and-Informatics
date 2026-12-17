@@ -1,8 +1,10 @@
 ---
 type: concept
-title: Agent Interoperability
-status: human-reviewed
-updated: 2026-11-12
+title: Оперативна съвместимост на агенти
+aliases:
+  - Agent Interoperability
+status: in-review
+updated: 2026-12-17
 source_ids:
   - SRC-001
   - SRC-002
@@ -13,45 +15,33 @@ definition_status: source-grounded-synthesis
 reading_status: understood
 ---
 
-# Definition
+# Определение
 
-The ability of independently implemented agents to exchange and act on task-relevant information while preserving agreed semantics. This working definition extends the reviews’ discussion of protocol integration. [@alaanzy2026autonomous, PDF p. 19, §6.2] [@zhu2026orchestration, PDF pp. 22–28, 44, §§6, 7.1.1, 10.1; Z04, Z05]
+Способност на независимо реализирани агенти да обменят и използват релевантна за задачата информация при запазена договорена семантика. Работното определение разширява обсъждането на протоколната интеграция в обзорите. [@alaanzy2026autonomous, PDF с. 19, §6.2] [@zhu2026orchestration, PDF с. 22–28, 44, §§6, 7.1.1, 10.1; Z04, Z05]
 
-# Technical Explanation
+# Измерения
 
-Transport compatibility, identity, capability discovery, task lifecycle, state representation and authorization are distinct dimensions. Sharing a wire format does not demonstrate equivalent interpretation of an artifact or resumable state. [@alaanzy2026autonomous, PDF p. 19, §6.2] [@zhu2026orchestration, PDF pp. 22–28, 44, §§6, 7.1.1, 10.1; Z04, Z05]
+Съвместимост на транспорта, самоличност, откриване на способности, жизнен цикъл на задачата, представяне на състоянието и оторизация са отделни измерения. Общ формат за пренос не доказва еднакво тълкуване на артефакт или на състояние, от което се възобновява работа.
 
-# Relevant Architectures and Mechanisms
+# Източници
 
-Zhu describes tool integration, peer task delegation and decentralized discovery as different protocol responsibilities, then identifies translation gaps. Ala’anzy notes inconsistent interoperability across frameworks in its tool-use discussion. [@alaanzy2026autonomous, PDF p. 19, §6.2] [@zhu2026orchestration, PDF pp. 22–28, 44, §§6, 7.1.1, 10.1; Z04, Z05]
+- [[Zhu-2026-Multi-Agent-Orchestration|Zhu et al. 2026]]: интеграцията на инструменти, делегирането на задачи между равноправни агенти и децентрализираното откриване са различни протоколни отговорности. Дават историческа таксономия на протоколите, посочват пропуски при превода между тях и програма за свързването им.
+- [[Alaanzy-2026-Autonomous-Agents-Review|Ala’anzy et al. 2026]]: отбелязват непоследователна съвместимост между рамките при обсъждането на използването на инструменти — на общо ниво.
 
-# Evidence from the Analyzed Papers
+Нито един обзор не предлага измерен, независим от рамката интерфейс за организационна памет. Това е наблюдение за обхвата, не твърдение, че такъв интерфейс не съществува.
 
-- [[Alaanzy-2026-Autonomous-Agents-Review]]: [@alaanzy2026autonomous, PDF p. 19, §6.2]
-- [[Zhu-2026-Multi-Agent-Orchestration]]: [@zhu2026orchestration, PDF pp. 22–28, 44, §§6, 7.1.1, 10.1; Z04, Z05]
+> [!warning] Ниво на доказателствата
+> И двата източника са обзори; цитираните първични изследвания не са преглеждани самостоятелно. Обхватът са предоставените PDF версии, не актуалната документация на рамките.
 
-These are review-level accounts. Cited primary studies were not independently reviewed here. Proposed mechanisms in this article are analyst synthesis, not reported experimental results.
+> [!tip] Предложение за тезата
+> Малък версиониран договор за задачи и артефакти между две среди за изпълнение. Освен нормалния обмен на съобщения да се проверяват отмяна, отказ, повторен опит, отказан достъп и възобновяване.
 
-# Differences in Interpretation
+> [!question] Отворени въпроси
+> Може ли един договор на адаптера да запази семантиката на задачите и паметта при замяна на средата за изпълнение и разминаване на версиите (*version skew*)? (хипотеза за валидиране)
 
-Ala’anzy gives a high-level concern; Zhu supplies a historical protocol taxonomy and bridging agenda. Neither provides a measured, framework-neutral organizational-memory interface. This is a scope observation, not a claim that no such interface exists. [@alaanzy2026autonomous, PDF p. 19, §6.2] [@zhu2026orchestration, PDF pp. 22–28, 44, §§6, 7.1.1, 10.1; Z04, Z05]
+> [!todo] Предложени допълнения (чака преглед)
+> - [[Wang-2026-VulAgent|VulAgent]]: един вътрешен JSON формат не установява съвместимост между независими среди; статията не оценява пренос на задачи и състояние между различни агентни рамки. [@wang2026vulagent, PDF с. 3–5, 15–19]
+> - [[Runkle-2026-Building-Persistent-Agents|Building Persistent Agents]] (индустриален white paper): работата през няколко интерфейса и с няколко потребители не доказва преносимост между агентни рамки; при отложена задача трябва да се запазят самоличността и смисълът на задачата и да се проверят актуалните права (аналитичен синтез). [@runkle2026persistent, редове 128–141, 257–260, 338–359]
+> - [[Zhang-2025-G-Memory|G-Memory]]: оценяването на модула за памет в три отделни рамки установява приложимост в тези конфигурации, а не едновременно изпълнение между рамки, преносима семантика на ролите или обмен на памет със запазени права (аналитично разграничение). [@zhang2025gmemory, PDF с. 7, 16, 18–19]
 
-# Relevance to the Thesis
-
-**Analyst synthesis / proposed design:** Use a small, versioned task/artifact contract between two runtimes. Verify cancellation, failure, retry, access denial and resumption as well as nominal message exchange.
-
-# Related Concepts
-
-[[Agent-Orchestration]], [[Agent-Communication]], [[Shared-Memory]], [[Research-Gaps]]. See [[Multi-Agent-Research-Comparison]] and [[Evidence-and-Uncertainties]].
-
-# Open Questions
-
-**Research hypothesis requiring validation:** Can one adapter contract preserve task and memory semantics under runtime replacement and version skew?
-
-# Source Citations
-
-[@alaanzy2026autonomous, PDF p. 19, §6.2]
-
-[@zhu2026orchestration, PDF pp. 22–28, 44, §§6, 7.1.1, 10.1; Z04, Z05]
-
-Full bibliographic metadata and local PDF links are in the two literature notes. The scope is the supplied PDF versions, not current framework documentation.
+Свързани: [[Agent-Orchestration|оркестрация на агенти]], [[Agent-Communication|комуникация между агенти]], [[Shared-Memory|споделена памет]], [[Research-Gaps|изследователски празноти]], [[Multi-Agent-Research-Comparison|сравнение на изследванията]], [[Evidence-and-Uncertainties|доказателства и неопределености]]

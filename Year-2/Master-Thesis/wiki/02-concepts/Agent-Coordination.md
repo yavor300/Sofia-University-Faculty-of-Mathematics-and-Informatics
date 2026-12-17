@@ -1,8 +1,10 @@
 ---
 type: concept
-title: Agent Coordination
-status: human-reviewed
-updated: 2026-11-12
+title: Координация на агенти
+aliases:
+  - Agent Coordination
+status: in-review
+updated: 2026-12-17
 source_ids:
   - SRC-001
   - SRC-002
@@ -13,45 +15,32 @@ definition_status: source-grounded-synthesis
 reading_status: understood
 ---
 
-# Definition
+# Определение
 
-The alignment of interdependent agent decisions, roles and information so that their joint work can progress coherently. This is a synthesis of the two reviews’ treatment of collaboration. [@alaanzy2026autonomous, PDF pp. 15–16, 20, §§4.5, 5.2, 6.4; A05] [@zhu2026orchestration, PDF pp. 5, 10–12, 20, 47–49; Z02, Z03, Z11]
+Съгласуване на взаимозависимите решения, роли и информация на агентите, така че съвместната им работа да напредва последователно. Работното определение обобщава как двата обзора разглеждат сътрудничеството. [@alaanzy2026autonomous, PDF с. 15–16, 20, §§4.5, 5.2, 6.4; A05] [@zhu2026orchestration, PDF с. 5, 10–12, 20, 47–49; Z02, Z03, Z11]
 
-# Technical Explanation
+# Механизми
 
-Coordination includes negotiation, scheduling, role assignment, dependency resolution and termination. Workflow orchestration is a concrete management layer within this broader problem. [@alaanzy2026autonomous, PDF pp. 15–16, 20, §§4.5, 5.2, 6.4; A05] [@zhu2026orchestration, PDF pp. 5, 10–12, 20, 47–49; Z02, Z03, Z11]
+Координацията включва договаряне, планиране във времето (*scheduling*), разпределяне на роли, разрешаване на зависимости и прекратяване. Оркестрацията на работния поток е конкретен управленски слой в рамките на този по-широк проблем.
 
-# Relevant Architectures and Mechanisms
+Разглеждат се делегиране от супервизор, договаряне между равноправни агенти, структурирани междинни артефакти и адаптивно набиране на агенти или избор на топология. Обучената координация променя начина, по който се избират взаимодействията, но не доказва, че получената организация остава стабилна.
 
-The corpus discusses supervisor delegation, peer negotiation, structured intermediate artifacts and adaptive recruitment or topology selection. Learned coordination changes how interactions are selected; it does not establish that the resulting organization remains stable. [@alaanzy2026autonomous, PDF pp. 15–16, 20, §§4.5, 5.2, 6.4; A05] [@zhu2026orchestration, PDF pp. 5, 10–12, 20, 47–49; Z02, Z03, Z11]
+# Разлики между източниците
 
-# Evidence from the Analyzed Papers
+- [[Alaanzy-2026-Autonomous-Agents-Review|Ala’anzy et al. 2026]] наблягат на повтарящата се специализация на ролите и на резултати, специфични за областта.
+- [[Zhu-2026-Multi-Agent-Orchestration|Zhu et al. 2026]] разграничават фиксиран колектив, изпълняващ работен поток, от колектив с променящ се състав или връзки.
 
-- [[Alaanzy-2026-Autonomous-Agents-Review]]: [@alaanzy2026autonomous, PDF pp. 15–16, 20, §§4.5, 5.2, 6.4; A05]
-- [[Zhu-2026-Multi-Agent-Orchestration]]: [@zhu2026orchestration, PDF pp. 5, 10–12, 20, 47–49; Z02, Z03, Z11]
+> [!warning] Ниво на доказателствата
+> И двата източника са обзори; цитираните първични изследвания не са преглеждани самостоятелно. Обхватът са предоставените PDF версии, не актуалната документация на рамките.
 
-These are review-level accounts. Cited primary studies were not independently reviewed here. Proposed mechanisms in this article are analyst synthesis, not reported experimental results.
+> [!tip] Предложение за тезата
+> Координационните решения да са проследими до зависимостите между задачите, декларираните способности и паметта, използвана към момента на решението. Това е предложено проектно изискване, а не експериментално валидирано правило от обзорите.
 
-# Differences in Interpretation
+> [!question] Отворени въпроси
+> Как оценителят да различи продуктивното несъгласие от повтарящо се договаряне, което пречи на прекратяването? (хипотеза за валидиране)
 
-Ala’anzy emphasizes recurring role specialization and domain-specific results. Zhu distinguishes a fixed collective executing a workflow from a collective whose membership or connections evolve. [@alaanzy2026autonomous, PDF pp. 15–16, 20, §§4.5, 5.2, 6.4; A05] [@zhu2026orchestration, PDF pp. 5, 10–12, 20, 47–49; Z02, Z03, Z11]
+> [!todo] Предложени допълнения (чака преглед)
+> - [[Wang-2026-VulAgent|VulAgent]]: изборът на роли от LLM по зададени инструкции сам по себе си не доказва обучена координационна политика; статията не описва обучение на политика за разпределяне или промяна на екипа от натрупан опит (аналитично разграничение). [@wang2026vulagent, PDF с. 3, 5, 15, 17]
+> - [[Zhang-2025-G-Memory|G-Memory]]: извличането според ролята може да преизползва корекции и разпределение на работата от предишен екип; аблацията подкрепя съчетаването на изводи и откъси от взаимодействия за избрани задачи, като относителната полза зависи от задачата. [@zhang2025gmemory, PDF с. 6, 8–9]
 
-# Relevance to the Thesis
-
-**Analyst synthesis / proposed design:** Make coordination decisions traceable to task dependencies, declared capabilities and memory used at the decision time. This is a proposed design requirement, not an experimentally validated rule from the surveys.
-
-# Related Concepts
-
-[[Agent-Orchestration]], [[Agent-Communication]], [[Shared-Memory]]. See [[Multi-Agent-Research-Comparison]] and [[Evidence-and-Uncertainties]].
-
-# Open Questions
-
-**Research hypothesis requiring validation:** How can an evaluator distinguish productive disagreement from repeated negotiation that prevents termination?
-
-# Source Citations
-
-[@alaanzy2026autonomous, PDF pp. 15–16, 20, §§4.5, 5.2, 6.4; A05]
-
-[@zhu2026orchestration, PDF pp. 5, 10–12, 20, 47–49; Z02, Z03, Z11]
-
-Full bibliographic metadata and local PDF links are in the two literature notes. The scope is the supplied PDF versions, not current framework documentation.
+Свързани: [[Agent-Orchestration|оркестрация на агенти]], [[Agent-Communication|комуникация между агенти]], [[Shared-Memory|споделена памет]], [[Multi-Agent-Research-Comparison|сравнение на изследванията]], [[Evidence-and-Uncertainties|доказателства и неопределености]]

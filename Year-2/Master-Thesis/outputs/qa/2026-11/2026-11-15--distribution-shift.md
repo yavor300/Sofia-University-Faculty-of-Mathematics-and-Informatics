@@ -1,6 +1,8 @@
 ---
 type: qa
-title: "Distribution shift"
+title: "Изместване на разпределението"
+aliases:
+  - "Distribution shift"
 created: 2026-11-15
 status: human-reviewed
 reading_status: read

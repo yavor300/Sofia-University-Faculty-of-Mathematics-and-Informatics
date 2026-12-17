@@ -1,8 +1,10 @@
 ---
 type: concept
-title: Multi-Agent Systems
+title: Многоагентни системи
+aliases:
+  - Multi-Agent Systems
 status: ai-draft
-updated: 2026-12-15
+updated: 2026-12-17
 source_ids:
   - SRC-001
   - SRC-002
@@ -17,61 +19,35 @@ definition_status: source-grounded-synthesis
 reading_status: unread
 ---
 
-# Definition
+# Многоагентни системи
 
-A collective of agents whose interactions contribute to a shared or negotiated task. In this corpus, collaboration entails decisions about authority, roles, information exchange and failure recovery. [@alaanzy2026autonomous, PDF pp. 15–17, 20, 22, §§4.5, 5.2, 6.4, 7.1; A03, A05] [@zhu2026orchestration, PDF pp. 4–5, 20, 45, §§2, 5.7, 10.2; Z03]
+Колектив от агенти, чиито взаимодействия допринасят за обща или договорена задача. В корпуса сътрудничеството включва решения за правомощия, роли, обмен на информация и възстановяване след отказ. [@alaanzy2026autonomous, PDF с. 15–17, 20, 22, §§4.5, 5.2, 6.4, 7.1; A03, A05] [@zhu2026orchestration, PDF с. 4–5, 20, 45, §§2, 5.7, 10.2; Z03]
 
-# Technical Explanation
+## Как работи
 
-Agent specialization can distribute work, but the collective also needs dependency and consistency management. A collection of independent model calls is not evidence that useful collaboration has occurred. [@alaanzy2026autonomous, PDF pp. 15–17, 20, 22, §§4.5, 5.2, 6.4, 7.1; A03, A05] [@zhu2026orchestration, PDF pp. 4–5, 20, 45, §§2, 5.7, 10.2; Z03]
+Специализацията на агентите разпределя работата, но колективът изисква и управление на зависимостите и съгласуваността. Съвкупност от независими извиквания на модел не е доказателство за полезно сътрудничество. Обзорите разглеждат централизирана, децентрализирана и йерархична или хибридна организация, както и специализирани роли за планиране, изпълнение и рефлексия. [@alaanzy2026autonomous, PDF с. 15–17, 20, 22; A03, A05] [@zhu2026orchestration, PDF с. 4–5, 20, 45; Z03]
 
-# Relevant Architectures and Mechanisms
+## Какво казват източниците
 
-The reviews discuss centralized, decentralized and hierarchical or hybrid organization, as well as role-specialized planning, execution and reflection. [@alaanzy2026autonomous, PDF pp. 15–17, 20, 22, §§4.5, 5.2, 6.4, 7.1; A03, A05] [@zhu2026orchestration, PDF pp. 4–5, 20, 45, §§2, 5.7, 10.2; Z03]
+| Източник | Тип | Принос към понятието |
+| --- | --- | --- |
+| [[Alaanzy-2026-Autonomous-Agents-Review]] | Обзор | Сравнява сътрудничеството между приложни области. |
+| [[Zhu-2026-Multi-Agent-Orchestration]] | Обзор | Разграничава рутирането в работния процес от промяната на състава или структурата на колектива. |
+| [[Wang-2026-VulAgent]] | Първичен експеримент | Анализът се разпределя между специализирани роли; резултатите преминават през агрегиране, конструиране на хипотеза и две проверки. Това е конкретна зависимост между агентни резултати, а не само независими извиквания. [@wang2026vulagent, PDF с. 3–5, 15–19] |
+| [[Zhang-2025-G-Memory]] | Първичен експеримент | Модул за памет, оценен в отделни конфигурации с AutoGen, DyLAN и MacNet. Съхранява изказвания, епизоди и изводи и подготвя контекст според ролята за нова задача, т.е. добавя повторна употреба на сътрудничеството между задачи. [@zhang2025gmemory, PDF с. 4–7, 16] |
 
-# Evidence from the Analyzed Papers
+Механизмите са описани в [[Hypothesis-Validation]] (VulAgent) и [[Hierarchical-Multi-Agent-Memory]] (G-Memory).
 
-- [[Alaanzy-2026-Autonomous-Agents-Review]]: [@alaanzy2026autonomous, PDF pp. 15–17, 20, 22, §§4.5, 5.2, 6.4, 7.1; A03, A05]
-- [[Zhu-2026-Multi-Agent-Orchestration]]: [@zhu2026orchestration, PDF pp. 4–5, 20, 45, §§2, 5.7, 10.2; Z03]
+> [!warning] Граници на доказателствата
+> - Обзорите са вторични; цитираните в тях първични изследвания не са прегледани независимо. Отчетените резултати не доказват, че добавянето на агенти е универсално полезно.
+> - VulAgent: различните роли не означават различни модели, рамки или граници на доверие. Сравнението на няколко базови модела в отделни изпитвания не доказва съвместната им работа в хетерогенен екип. Допълнителният разход и компромисите между FPR, F1 и P-C налагат сравнение при еднакъв бюджет. [@wang2026vulagent, PDF с. 5–9]
+> - G-Memory: отделни изпитвания с три модела и три рамки не демонстрират едновременно сътрудничество на хетерогенни модели или среди за изпълнение. Обновяванията на паметта променят последващия контекст, но не установяват новообучена политика за рутиране или контролирано приемане и връщане на версии на способностите. Йерархията организира съхранения опит, а не властта в екипа. [@zhang2025gmemory, PDF с. 6–9, 18–24]
+> - Версии: позоваванията се отнасят до предоставените PDF версии, не до текущата документация на рамките. SRC-001/002 изискват проверка на версиите, а текущото сканиране открива несъответствие в хеша и за SRC-003; предишните записи не са презаписвани. Виж [[Evidence-and-Uncertainties]].
 
-These are review-level accounts. Cited primary studies were not independently reviewed here. Proposed mechanisms in this article are analyst synthesis, not reported experimental results.
+> [!tip] Предложение за тезата
+> Хетерогенността да се описва поотделно за модели, инструменти, роли, рамки и домейни на доверие. Преди ползата да се припише на колектива, да се сравнява с едноагентна базова линия при еднакъв бюджет. [[Research-Gaps]] стеснява предложения експеримент за управление.
 
-# Differences in Interpretation
+> [!question] Отворени въпроси
+> При изравнени бюджети кои задачи печелят от специализацията и кога разходите за координация надхвърлят ползите?
 
-Ala’anzy compares collaboration across domains; Zhu distinguishes workflow routing from changing the membership or structure of the collective. Their reported performance evidence does not demonstrate that adding agents is universally beneficial. [@alaanzy2026autonomous, PDF pp. 15–17, 20, 22, §§4.5, 5.2, 6.4, 7.1; A03, A05] [@zhu2026orchestration, PDF pp. 4–5, 20, 45, §§2, 5.7, 10.2; Z03]
-
-# Relevance to the Thesis
-
-**Analyst synthesis / proposed design:** Describe heterogeneity separately for models, tools, roles, frameworks and trust domains. Compare against a single-agent baseline before attributing gains to the collective.
-
-# Related Concepts
-
-[[Autonomous-AI-Agents]], [[Agent-Coordination]], [[Agent-Orchestration]]. See [[Multi-Agent-Research-Comparison]] and [[Evidence-and-Uncertainties]].
-
-# Open Questions
-
-**Research hypothesis requiring validation:** Under matched budgets, which tasks benefit from specialization, and when do coordination costs outweigh those benefits?
-
-# Source Citations
-
-[@alaanzy2026autonomous, PDF pp. 15–17, 20, 22, §§4.5, 5.2, 6.4, 7.1; A03, A05]
-
-[@zhu2026orchestration, PDF pp. 4–5, 20, 45, §§2, 5.7, 10.2; Z03]
-
-Full bibliographic metadata and local PDF links are in the two literature notes. The scope is the supplied PDF versions, not current framework documentation.
-
-# Емпиричен пример: VulAgent
-
-**Допълнение от 2026-12-02:** [[Wang-2026-VulAgent]] добавя първичен експеримент към предходния обзорен контекст. Системата разпределя анализа между специализирани роли и предава резултатите през агрегиране, конструиране на хипотеза и две проверки. Това е конкретна зависимост между агентните резултати, а не само множество независими извиквания. [@wang2026vulagent, PDF с. 3–5, 15–19]
-
-**Аналитично разграничение:** различните роли не установяват различни модели, рамки или граници на доверие. Сравняването на няколко базови модела в отделни изпитвания също не доказва съвместната им работа в хетерогенен екип. Допълнителният разход и компромисите между FPR, F1 и P-C налагат сравнение при еднакъв бюджет, преди ползата да се припише на многоагентността сама по себе си. [@wang2026vulagent, PDF с. 5–9]
-
-[[Hypothesis-Validation]] описва механизма; [[Multi-Agent-Research-Comparison]] и [[Research-Gaps]] очертават границите и предложенията за проверка. Предходните обзорни позовавания са запазени; SRC-001/002 изискват проверка на версиите според [[Evidence-and-Uncertainties]].
-
-# Емпирично оценена колективна памет: G-Memory — 2026-12-15
-
-[[Zhang-2025-G-Memory]] оценява модул за памет в отделни конфигурации с AutoGen, DyLAN и MacNet. Той съхранява изказвания, епизоди на изпълнение на задачи и обобщени изводи, след което подготвя контекст според ролята за нова задача. Това добавя повторна употреба на сътрудничество между задачи към конкретните многоагентни механизми в корпуса. Йерархията организира съхранения опит, а не задава йерархична структура на властта в екипа. [@zhang2025gmemory, PDF с. 4–7, 16]
-
-**Граница на интерпретацията:** отделни изпитвания с три модела и три рамки не демонстрират едновременно сътрудничество на хетерогенни модели или среди за изпълнение. Обновяванията на паметта променят последващия контекст; методът не установява новообучена политика за рутиране или контролирано приемане и връщане на версии на способностите. [[Hierarchical-Multi-Agent-Memory]] описва механизма, а [[Research-Gaps]] стеснява предложения експеримент за управление. [@zhang2025gmemory, PDF с. 6–9, 18–24]
-
-По-ранните раздели за VulAgent и обзорите остават исторически: текущото сканиране на източниците открива несъответствие в хеша и за SRC-003. Предишните записи на източниците не са презаписвани. [[Evidence-and-Uncertainties]].
+Свързани: [[Autonomous-AI-Agents]], [[Agent-Coordination]], [[Agent-Orchestration]], [[Hypothesis-Validation]], [[Hierarchical-Multi-Agent-Memory]], [[Multi-Agent-Research-Comparison]], [[Research-Gaps]], [[Evidence-and-Uncertainties]].

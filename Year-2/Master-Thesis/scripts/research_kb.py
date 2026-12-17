@@ -167,7 +167,7 @@ def check(root, manifest):
     for p, (meta, body) in articles.items():
         rel = p.relative_to(root)
         for match in re.finditer(r'\[\[([^\]]+)\]\]', prose(body)):
-            dest = match[1].split('|')[0]
+            dest = match[1].split('|')[0].removesuffix('\\')
             target, _, heading = dest.partition('#')
             if not target:
                 continue
@@ -193,14 +193,6 @@ def check(root, manifest):
             require((p.parent / unquote(parsed.path)).exists(), f'{rel}: missing local Markdown target {dest}')
     literature = {p: data for p, data in articles.items() if data[0].get('type') == 'literature'}
     require(len(literature) == len(sources), 'Literature/source count mismatch')
-    required_sections = ['Overview', 'Research Problem', 'Research Objectives', 'Methodology',
-                         'Proposed Architecture or Approach', 'Key Contributions', 'Results and Findings',
-                         'Limitations', "Relevance to My Master's Thesis", 'Important Evidence',
-                         'Related Concepts', 'Open Research Questions', 'Bibliographic Reference']
-    bulgarian_sections = ['Обзор', 'Изследователски проблем', 'Изследователски цели', 'Методология',
-                          'Предложена архитектура или подход', 'Основни приноси', 'Резултати и изводи',
-                          'Ограничения', 'Значение за магистърската теза', 'Ключови доказателства',
-                          'Свързани понятия', 'Отворени изследователски въпроси', 'Библиографска справка']
     for s in sources:
         local_path = source_path(s)
         if not local_path:
@@ -222,9 +214,6 @@ def check(root, manifest):
             require(meta.get(field) == s.get(field), f'{p.name}: manifest mismatch in {field}')
         if not s.get('doi'):
             require(meta.get('doi_status') == s.get('doi_status'), f'{p.name}: DOI status mismatch')
-        headings = set(re.findall(r'^#{1,6}\s+(.+?)\s*$', body, re.M))
-        for english, bulgarian in zip(required_sections, bulgarian_sections):
-            require(english in headings or bulgarian in headings, f'{p.name}: missing section {english}')
         locator_present = ('редове' in body or 'lines' in body) if is_markdown else ('PDF p' in body or 'PDF с.' in body)
         require(locator_present
                 and ('| Evidence type |' in body or '| Вид доказателство |' in body),

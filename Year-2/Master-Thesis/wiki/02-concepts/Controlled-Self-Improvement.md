@@ -1,8 +1,10 @@
 ---
 type: concept
-title: Controlled Self-Improvement
-status: human-reviewed
-updated: 2026-11-12
+title: Контролирано самоусъвършенстване
+aliases:
+  - Controlled Self-Improvement
+status: in-review
+updated: 2026-12-17
 source_ids:
   - SRC-001
   - SRC-002
@@ -13,45 +15,34 @@ definition_status: provisional-thesis-synthesis
 reading_status: unread
 ---
 
-# Definition
+# Работно определение
 
-**Proposed thesis operationalization:** changes to reusable knowledge, prompts, skills or coordination policies that are evaluated against explicit acceptance criteria, versioned, and reversible before general use. This is a research proposal, not an established guarantee in the supplied papers. [@alaanzy2026autonomous, PDF pp. 19–20, §6.3; A04] [@zhu2026orchestration, PDF pp. 10–11, 20, 47–49; Z02, Z11, Z12]
+> [!tip] Предложена операционализация за тезата
+> Промени в преизползваемото знание, промптовете, уменията или координационните политики, които се оценяват спрямо явни критерии за приемане, версионират се и са обратими преди общата им употреба. Това е изследователско предложение, а не гаранция, установена в източниците. [@alaanzy2026autonomous, PDF с. 19–20, §6.3; A04] [@zhu2026orchestration, PDF с. 10–11, 20, 47–49; Z02, Z11, Z12]
 
-# Technical Explanation
+# Видове адаптация
 
-Distinguish within-task reflection, routing changes, membership changes, cross-task memory revision and learned parameter updates. Only some persist across episodes; adaptation without measured improvement is not evidence of improvement. [@alaanzy2026autonomous, PDF pp. 19–20, §6.3; A04] [@zhu2026orchestration, PDF pp. 10–11, 20, 47–49; Z02, Z11, Z12]
+Разграничават се рефлексия в рамките на задачата, промени в рутирането, промени в състава, ревизия на паметта между задачи и обновяване на научени параметри. Само част от тях се запазват между епизоди. Адаптация без измерено подобрение не е доказателство за подобрение.
 
-# Relevant Architectures and Mechanisms
+# Източници
 
-Ala’anzy discusses memory revision and learning with or without weight changes. Zhu surveys recruitment, prompt/connection rewriting and architecture selection, including existing self-evolving systems. Proposed controls are isolated candidate evaluation, held-out regression checks, provenance, human review where specified and rollback. [@alaanzy2026autonomous, PDF pp. 19–20, §6.3; A04] [@zhu2026orchestration, PDF pp. 10–11, 20, 47–49; Z02, Z11, Z12]
+- [[Alaanzy-2026-Autonomous-Agents-Review|Ala’anzy et al. 2026]]: ревизия на паметта и обучение със или без промяна на теглата; подчертават слабото управление на обновяванията.
+- [[Zhu-2026-Multi-Agent-Orchestration|Zhu et al. 2026]]: набиране на агенти, пренаписване на промптове и връзки, избор на архитектура, включително съществуващи самоеволюиращи системи и нововъзникващи изследвания на преноса.
 
-# Evidence from the Analyzed Papers
+Съществуващите работи изключват претенция за новост, основана само на това, че агентите могат да променят собствените си промптове или топология.
 
-- [[Alaanzy-2026-Autonomous-Agents-Review]]: [@alaanzy2026autonomous, PDF pp. 19–20, §6.3; A04]
-- [[Zhu-2026-Multi-Agent-Orchestration]]: [@zhu2026orchestration, PDF pp. 10–11, 20, 47–49; Z02, Z11, Z12]
+> [!warning] Ниво на доказателствата
+> И двата източника са обзори; цитираните първични изследвания не са преглеждани самостоятелно. Обхватът са предоставените PDF версии, не актуалната документация на рамките.
 
-These are review-level accounts. Cited primary studies were not independently reviewed here. Proposed mechanisms in this article are analyst synthesis, not reported experimental results.
+> [!tip] Предложение за тезата
+> Приносът се ограничава до контролирано приемане и оценяване на промени между хетерогенни агенти. Предложени контроли: изолирана оценка на кандидат-промяната, регресионни проверки върху отделени (*held-out*) задачи, произход, човешки преглед, където е предвиден, и връщане към предходна версия (*rollback*). Контролите са хипотези, чиито цена и ефективност трябва да се измерят.
 
-# Differences in Interpretation
+> [!question] Отворени въпроси
+> Запазва ли прагът за приемане (*promotion gate*) представянето по предишни задачи при изместване на натоварването (*workload drift*) и може ли да отхвърли вредни обновявания, които подобряват метриката при разработката? (хипотеза за валидиране)
 
-Ala’anzy highlights weak update governance; Zhu documents concrete self-evolution methods and emerging transfer studies. Existing work rules out a novelty claim based simply on allowing agents to change their own prompts or topology. [@alaanzy2026autonomous, PDF pp. 19–20, §6.3; A04] [@zhu2026orchestration, PDF pp. 10–11, 20, 47–49; Z02, Z11, Z12]
+> [!todo] Предложени допълнения (чака преглед)
+> - [[Wang-2026-VulAgent|VulAgent]]: проверяващите етапи могат да мотивират критерии за приемане на промени, но контролирано самоусъвършенстване не е реализирано и измерено в статията (аналитично предложение). [@wang2026vulagent, PDF с. 3–9]
+> - [[Runkle-2026-Building-Persistent-Agents|Building Persistent Agents]] (индустриален white paper): описва цикъл „траси – оценяване – препоръки или промени“, включително регресионни случаи; не установява, че автоматично обновените памет или инструкции се подобряват без регресии. [@runkle2026persistent, редове 292–320]
+> - [[Zhang-2025-G-Memory|G-Memory]]: добавянето и обобщаването на памет според обратната връзка са реализирана адаптация въз основа на опит. Оценяването не установява приемане на промени с регресионни проверки, управление на права, обезсилване на остарели поуки или връщане към предходна версия; разделът за въздействието предупреждава за усилване на грешките. [@zhang2025gmemory, PDF с. 6, 15, 18–24]
 
-# Relevance to the Thesis
-
-**Analyst synthesis / proposed design:** Bound the thesis contribution to controlled admission and evaluation of changes across heterogeneous agents. Treat the proposed controls as hypotheses whose cost and effectiveness must be measured.
-
-# Related Concepts
-
-[[Organizational-Memory]], [[Agent-Coordination]], [[Agent-Evaluation]], [[Research-Gaps]]. See [[Multi-Agent-Research-Comparison]] and [[Evidence-and-Uncertainties]].
-
-# Open Questions
-
-**Research hypothesis requiring validation:** Does a promotion gate preserve prior-task performance under workload drift, and can it reject harmful updates that improve the development metric?
-
-# Source Citations
-
-[@alaanzy2026autonomous, PDF pp. 19–20, §6.3; A04]
-
-[@zhu2026orchestration, PDF pp. 10–11, 20, 47–49; Z02, Z11, Z12]
-
-Full bibliographic metadata and local PDF links are in the two literature notes. The scope is the supplied PDF versions, not current framework documentation.
+Свързани: [[Organizational-Memory|организационна памет]], [[Agent-Coordination|координация на агенти]], [[Agent-Evaluation|оценяване на агенти]], [[Research-Gaps|изследователски празноти]], [[Multi-Agent-Research-Comparison|сравнение на изследванията]], [[Evidence-and-Uncertainties|доказателства и неопределености]]
